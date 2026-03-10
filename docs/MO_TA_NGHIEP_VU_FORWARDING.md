@@ -26,7 +26,7 @@ Công ty hoạt động với vai trò **Freight Forwarder (FWD)** — là đơn
 
 **Công ty KHÔNG sở hữu tàu/máy bay** — mà mua cước vận chuyển từ các hãng tàu (Carrier) rồi bán lại cho khách hàng, đồng thời cung cấp các dịch vụ logistics đi kèm.
 
-### 1.2. Dòng tiền cơ bản
+### 1.2. Mối quan hệ giữa FWD và các bên liên quan
 
 ```
 Shipper (Chủ hàng) ──thuê──▶ FWD (Công ty) ──booking──▶ Carrier (Hãng tàu)
@@ -346,7 +346,7 @@ Shipper (Chủ hàng) ──thuê──▶ FWD (Công ty) ──booking──▶
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  Bộ phận Ops cần biết:                                       │
+│  Bộ phận CS cần biết:                                        │
 │  ├─ Lô hàng này đã có xe chưa?                              │
 │  ├─ Nhà xe nào đang kéo cont?                               │
 │  ├─ Lấy hàng kịp thời gian closing không?                   │
