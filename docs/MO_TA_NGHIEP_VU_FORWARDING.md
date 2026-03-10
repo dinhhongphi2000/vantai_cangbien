@@ -131,11 +131,13 @@ Shipper (Chủ hàng) ──thuê──▶ FWD (Công ty) ──booking──▶
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
 │  ① SALES BÁO GIÁ (Quotation)                                  │
-│  │  └─ Tạo báo giá → Tải file → Gửi email cho khách           │
-│  │  └─ Mỗi báo giá = 1 Shipment                               │
+│  │  └─ Chọn tuyến trên hệ thống → Hệ thống tra giá           │
+│  │  └─ Chưa có giá? → Gửi Pricing Request → Pricing cập nhật │
+│  │  └─ Thêm phí Local Services (THC, trucking, customs, ...)  │
+│  │  └─ Tạo Quotation → Tải file → Gửi email cho khách        │
 │  ▼                                                              │
-│  ② KHÁCH ĐỒNG Ý → TẠO SHIPMENT                                │
-│  │  └─ Nhập thông tin: Shipper, Consignee, hàng hóa,           │
+│  ② KHÁCH ĐỒNG Ý → CHUYỂN CHO CS TẠO SHIPMENT                 │
+│  │  └─ Phòng CS nhập thông tin: Shipper, Consignee, hàng hóa, │
 │  │     Incoterms, POL, POD, ETD, ETA                           │
 │  ▼                                                              │
 │  ③ BOOKING TÀU                                                  │
@@ -203,29 +205,97 @@ Shipper (Chủ hàng) ──thuê──▶ FWD (Công ty) ──booking──▶
 | STT | Nghiệp vụ | Chi tiết |
 |---|---|---|
 | 1 | Tiếp nhận yêu cầu | Nhận yêu cầu báo giá từ khách qua email / điện thoại |
-| 2 | Hỏi giá | Hỏi giá cước từ hãng tàu / Agent |
-| 3 | Lập báo giá | Tạo Quotation trên hệ thống (mỗi báo giá = 1 Shipment) |
-| 4 | Gửi báo giá | **Tải file báo giá → Gửi qua email cho khách** |
-| 5 | Theo dõi | Follow up khách hàng, chốt giá |
-| 6 | Chuyển giao | Khi khách đồng ý → chuyển thông tin cho bộ phận Ops/Docs |
+| 2 | Chọn tuyến vận chuyển | Lên hệ thống → chọn tuyến (POL → POD) → hệ thống **tự động tra giá** |
+| 3 | Xử lý khi chưa có giá | Nếu tuyến chưa có giá → Sales **gửi yêu cầu báo giá (Pricing Request)** cho bộ phận Pricing nội bộ |
+| 4 | Chờ Pricing phản hồi | Bộ phận Pricing cung cấp giá lên hệ thống → hoàn tất yêu cầu → Sales tiếp tục |
+| 5 | Thêm phí Local Services | Sales thêm các phí dịch vụ nội địa (local charges) vào báo giá: THC, trucking, customs, D/O fee, ... |
+| 6 | Lập báo giá | Tạo Quotation hoàn chỉnh trên hệ thống (cước biển/air + local charges) |
+| 7 | Gửi báo giá | **Tải file báo giá (PDF/Excel) → Gửi qua email cho khách** |
+| 8 | Theo dõi | Follow up khách hàng, chốt giá |
+| 9 | Chuyển giao | Khi khách đồng ý → chuyển thông tin cho bộ phận CS/Docs |
 
 > ⚠️ **Đặc thù:**  
 > - Sales **tải file báo giá về rồi gửi email** cho khách.  
 > - Khách hàng **KHÔNG có tài khoản** trên phần mềm.  
 > - Phần mềm chỉ phục vụ nội bộ công ty.
 
-### 4.2. Phòng Ops (Operations / Điều hành)
+#### 📌 Quy trình báo giá chi tiết
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│              QUY TRÌNH BÁO GIÁ (QUOTATION FLOW)                │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  ① SALES NHẬN YÊU CẦU TỪ KHÁCH                                │
+│  │  └─ Khách gửi email / gọi điện yêu cầu báo giá             │
+│  ▼                                                              │
+│  ② SALES LÊN HỆ THỐNG CHỌN TUYẾN                              │
+│  │  └─ Chọn POL (cảng xếp) → POD (cảng dỡ)                   │
+│  │  └─ Chọn loại hàng: FCL / LCL / Air                        │
+│  ▼                                                              │
+│  ③ HỆ THỐNG TRA GIÁ TỰ ĐỘNG                                   │
+│  │  ├─ ✅ CÓ GIÁ → Hiển thị bảng giá cước → Bước ⑤           │
+│  │  └─ ❌ CHƯA CÓ GIÁ → Bước ④                               │
+│  ▼                                                              │
+│  ④ GỬI YÊU CẦU BÁO GIÁ (PRICING REQUEST)                     │
+│  │  └─ Sales tạo Pricing Request trên hệ thống                │
+│  │  └─ Bộ phận Pricing nhận yêu cầu                           │
+│  │  └─ Pricing hỏi giá hãng tàu / Agent                       │
+│  │  └─ Pricing cập nhật giá lên hệ thống                      │
+│  │  └─ Hoàn tất yêu cầu → Thông báo Sales                     │
+│  ▼                                                              │
+│  ⑤ SALES THÊM PHÍ LOCAL SERVICES                               │
+│  │  └─ THC (Terminal Handling Charge)                           │
+│  │  └─ Phí trucking nội địa                                    │
+│  │  └─ Phí khai hải quan                                       │
+│  │  └─ D/O fee, Bill fee, Seal fee, ...                        │
+│  │  └─ Các phụ phí khác                                        │
+│  ▼                                                              │
+│  ⑥ TẠO QUOTATION HOÀN CHỈNH                                   │
+│  │  └─ Giá cước (từ Pricing) + Local charges (Sales thêm)     │
+│  │  └─ Tổng giá = Cước biển/air + Phí local                   │
+│  ▼                                                              │
+│  ⑦ XUẤT FILE & GỬI KHÁCH                                       │
+│  │  └─ Tải file PDF / Excel                                    │
+│  │  └─ Gửi qua email cho khách                                 │
+│  ▼                                                              │
+│  ⑧ KHÁCH PHẢN HỒI                                              │
+│     ├─ ✅ ĐỒNG Ý → Chuyển sang tạo Shipment (bộ phận CS)      │
+│     ├─ 🔄 THƯƠNG LƯỢNG → Sales điều chỉnh giá                 │
+│     └─ ❌ TỪ CHỐI → Lưu lịch sử                               │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### 4.2. Phòng Pricing (Định giá cước)
 
 | STT | Nghiệp vụ | Chi tiết |
 |---|---|---|
-| 1 | Tạo Shipment | Nhập đầy đủ thông tin lô hàng |
+| 1 | Nhận yêu cầu giá | Nhận Pricing Request từ Sales (khi tuyến chưa có giá trên hệ thống) |
+| 2 | Hỏi giá hãng tàu / Agent | Liên hệ hãng tàu, Agent nước ngoài để lấy giá cước |
+| 3 | Cập nhật giá lên hệ thống | Nhập giá cước theo tuyến (POL → POD), theo hãng tàu, loại container |
+| 4 | Quản lý bảng giá | Duy trì, cập nhật bảng giá cước định kỳ (theo tuần / tháng / hợp đồng) |
+| 5 | Hoàn tất yêu cầu | Đánh dấu hoàn tất Pricing Request → Thông báo Sales |
+| 6 | Thương lượng giá | Đàm phán giá cước sỉ với Carrier để có giá cạnh tranh |
+
+> ⚠️ **Đặc thù:**  
+> - Pricing **chỉ quản lý giá cước vận chuyển chính** (cước biển / cước air).  
+> - Các phí local services (THC, trucking, customs, ...) do **Sales tự thêm** khi lập báo giá.  
+> - Giá cước được lưu theo: **Tuyến + Hãng tàu + Loại container + Thời hạn hiệu lực**.
+
+### 4.3. Phòng CS (Customer Service / Chăm sóc khách hàng)
+
+| STT | Nghiệp vụ | Chi tiết |
+|---|---|---|
+| 1 | Tạo Shipment | Nhận thông tin từ Sales khi khách đồng ý → nhập đầy đủ thông tin lô hàng |
 | 2 | Booking tàu | Gửi Booking Request cho hãng tàu |
 | 3 | Điều xe | Liên hệ nhà xe, ghi nhận thông tin trucking |
 | 4 | Theo dõi hàng | Tracking container, cập nhật trạng thái |
 | 5 | Phối hợp | Làm việc với cảng, kho, depot |
 | 6 | Liên hệ Agent | Gửi Pre-alert, chứng từ cho đại lý nước ngoài |
+| 7 | Chăm sóc khách hàng | Cập nhật tiến độ cho khách, xử lý phát sinh |
 
-### 4.3. Phòng Docs (Chứng từ)
+### 4.4. Phòng Docs (Chứng từ)
 
 | STT | Nghiệp vụ | Chi tiết |
 |---|---|---|
@@ -235,7 +305,7 @@ Shipper (Chủ hàng) ──thuê──▶ FWD (Công ty) ──booking──▶
 | 4 | Khai hải quan | Lập tờ khai xuất/nhập khẩu |
 | 5 | Theo dõi thông quan | Cập nhật trạng thái thông quan |
 
-### 4.4. Phòng Kế toán
+### 4.5. Phòng Kế toán
 
 | STT | Nghiệp vụ | Chi tiết |
 |---|---|---|
@@ -364,15 +434,26 @@ Agent xử lý: Arrival Notice → Hải quan NK → Giao hàng
 │  ├─ Đại lý nước ngoài (Overseas Agent)                  │
 │  ├─ Cảng (Port)                                          │
 │  ├─ Kho / Depot                                          │
-│  └─ Loại hàng hóa / Container                           │
+│  ├─ Loại hàng hóa / Container                           │
+│  └─ Danh mục phí Local Services                         │
+│                                                          │
+│  💲 PRICING (Quản lý giá cước)                           │
+│  ├─ Bảng giá cước theo tuyến (POL → POD)               │
+│  ├─ Giá theo hãng tàu / loại container                  │
+│  ├─ Thời hạn hiệu lực giá                               │
+│  ├─ Nhận & xử lý Pricing Request từ Sales               │
+│  └─ Lịch sử cập nhật giá                                │
 │                                                          │
 │  💰 BÁO GIÁ (Quotation)                                 │
-│  ├─ Tạo báo giá (= tạo Shipment)                       │
+│  ├─ Chọn tuyến → Hệ thống tra giá tự động              │
+│  ├─ Gửi Pricing Request (nếu chưa có giá)              │
+│  ├─ Thêm phí Local Services                             │
+│  ├─ Tạo Quotation hoàn chỉnh (cước + local)            │
 │  ├─ Xuất file báo giá (PDF/Excel)                       │
 │  └─ Lịch sử báo giá                                     │
 │                                                          │
 │  📦 QUẢN LÝ SHIPMENT                                    │
-│  ├─ Thông tin lô hàng                                    │
+│  ├─ Thông tin lô hàng (CS tạo khi khách đồng ý)        │
 │  ├─ Booking tàu                                          │
 │  ├─ Trạng thái shipment                                  │
 │  ├─ Tracking & Timeline                                  │
@@ -414,18 +495,22 @@ Agent xử lý: Arrival Notice → Hải quan NK → Giao hàng
 ### 7.3. Mối liên kết dữ liệu
 
 ```
+                     Bảng giá (Rate Card)
+                         │
+              ┌──(N:1)───┘ (tra giá theo tuyến)
+              │
 Quotation ──(1:1)──▶ Shipment ──(1:1)──▶ D/O
-                         │
-                         ├──(1:N)──▶ Container
-                         │               │
-                         │               └──(1:1)──▶ Trucking Info
-                         │
-                         ├──(1:N)──▶ Chứng từ (Documents)
-                         │
-                         ├──(1:N)──▶ Chi phí (Costs)
-                         │
-                         ├──(N:1)──▶ Khách hàng (Customer)
-                         │
+   │                     │
+   │                     ├──(1:N)──▶ Container
+   │                     │               │
+   │                     │               └──(1:1)──▶ Trucking Info
+   │                     │
+   ├──(1:N)──▶ Local     ├──(1:N)──▶ Chứng từ (Documents)
+   │          Charges    │
+   │                     ├──(1:N)──▶ Chi phí (Costs)
+   │                     │
+   └──(N:1)──▶ Pricing   ├──(N:1)──▶ Khách hàng (Customer)
+              Request    │
                          ├──(N:1)──▶ Hãng tàu (Carrier)
                          │
                          └──(N:1)──▶ Đại lý (Agent)
@@ -458,6 +543,11 @@ Quotation ──(1:1)──▶ Shipment ──(1:1)──▶ D/O
 | Customs Broker | Đại lý hải quan | Người khai báo hải quan |
 | Debit Note | Phiếu ghi nợ | Yêu cầu khách thanh toán |
 | Credit Note | Phiếu ghi có | Ghi nhận chi phí phải trả |
+| Pricing Request | Yêu cầu báo giá nội bộ | Sales gửi cho Pricing khi tuyến chưa có giá |
+| Rate Card | Bảng giá cước | Bảng giá cước theo tuyến do Pricing quản lý |
+| Local Charges | Phí dịch vụ nội địa | THC, trucking, customs fee, D/O fee, ... |
+| THC | Phí xếp dỡ | Terminal Handling Charge |
+| CS | Chăm sóc khách hàng | Customer Service (phòng điều hành shipment) |
 
 ---
 
