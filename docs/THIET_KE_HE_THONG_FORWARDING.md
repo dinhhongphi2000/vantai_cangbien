@@ -140,157 +140,22 @@
 └─────────────────────────────────────────────────────────────┘
 ```
 
-#### Database Tables — Master Data
+#### Database Tables sử dụng
 
-**Table: `customers`**
+| Table | Mô tả |
+|---|---|
+| `customers` | Khách hàng (Shipper / Consignee) |
+| `carriers` | Hãng tàu / hãng bay |
+| `trucking_companies` | Công ty vận tải nội địa |
+| `overseas_agents` | Đại lý nước ngoài |
+| `ports` | Cảng biển, sân bay, ICD |
+| `countries` | Danh mục quốc gia |
+| `container_types` | Loại container (20DC, 40HC, ...) |
+| `charge_types` | Danh mục phí Local Services |
+| `currencies` | Đồng tiền |
+| `exchange_rates` | Tỷ giá hàng ngày |
 
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| code | VARCHAR(20) | NO | Mã KH (unique, auto) |
-| company_name | VARCHAR(255) | NO | Tên công ty |
-| short_name | VARCHAR(100) | YES | Tên viết tắt |
-| customer_type | ENUM | NO | 'shipper', 'consignee', 'both' |
-| tax_code | VARCHAR(50) | YES | Mã số thuế |
-| address | TEXT | NO | Địa chỉ |
-| country_id | INT FK | NO | FK → countries.id |
-| city | VARCHAR(100) | YES | Thành phố |
-| contact_person | VARCHAR(100) | YES | Người liên hệ |
-| contact_title | VARCHAR(50) | YES | Chức vụ |
-| phone | VARCHAR(50) | NO | SĐT |
-| email | VARCHAR(100) | NO | Email |
-| website | VARCHAR(200) | YES | Website |
-| note | TEXT | YES | Ghi chú |
-| status | ENUM | NO | 'active', 'inactive' |
-| created_by | INT FK | NO | FK → users.id |
-| created_at | TIMESTAMP | NO | Ngày tạo |
-| updated_at | TIMESTAMP | YES | Ngày cập nhật |
-
-**Table: `carriers`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| code | VARCHAR(20) | NO | Mã hãng tàu (MAERSK, MSC, ...) |
-| name | VARCHAR(255) | NO | Tên đầy đủ |
-| short_name | VARCHAR(50) | YES | Tên viết tắt |
-| carrier_type | ENUM | NO | 'ocean', 'air', 'road', 'rail' |
-| scac_code | VARCHAR(10) | YES | Mã SCAC (Standard Carrier Alpha Code) |
-| country_id | INT FK | YES | FK → countries.id |
-| address | TEXT | YES | Địa chỉ |
-| contact_person | VARCHAR(100) | YES | Người liên hệ |
-| phone | VARCHAR(50) | YES | SĐT |
-| email | VARCHAR(100) | YES | Email |
-| website | VARCHAR(200) | YES | Website |
-| note | TEXT | YES | Ghi chú |
-| status | ENUM | NO | 'active', 'inactive' |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `trucking_companies`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| code | VARCHAR(20) | NO | Mã nhà xe |
-| company_name | VARCHAR(255) | NO | Tên công ty vận tải |
-| contact_person | VARCHAR(100) | YES | Người liên hệ |
-| phone | VARCHAR(50) | NO | SĐT |
-| email | VARCHAR(100) | YES | Email |
-| address | TEXT | YES | Địa chỉ |
-| note | TEXT | YES | Ghi chú |
-| status | ENUM | NO | 'active', 'inactive' |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `overseas_agents`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| code | VARCHAR(20) | NO | Mã đại lý |
-| company_name | VARCHAR(255) | NO | Tên đại lý |
-| country_id | INT FK | NO | FK → countries.id |
-| city | VARCHAR(100) | YES | Thành phố |
-| address | TEXT | YES | Địa chỉ |
-| contact_person | VARCHAR(100) | YES | Người liên hệ |
-| phone | VARCHAR(50) | YES | SĐT |
-| email | VARCHAR(100) | NO | Email |
-| network | VARCHAR(100) | YES | Thuộc network nào |
-| note | TEXT | YES | Ghi chú |
-| status | ENUM | NO | 'active', 'inactive' |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `ports`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| code | VARCHAR(10) | NO | Mã cảng UN/LOCODE (VNSGN, USLAX, ...) |
-| name | VARCHAR(200) | NO | Tên cảng |
-| port_type | ENUM | NO | 'seaport', 'airport', 'icd', 'depot' |
-| country_id | INT FK | NO | FK → countries.id |
-| city | VARCHAR(100) | YES | Thành phố |
-| status | ENUM | NO | 'active', 'inactive' |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `countries`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | INT PK | NO | Auto increment |
-| code | VARCHAR(3) | NO | Mã quốc gia (VN, US, JP, ...) |
-| name | VARCHAR(100) | NO | Tên quốc gia |
-| name_vi | VARCHAR(100) | YES | Tên tiếng Việt |
-
-**Table: `container_types`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | INT PK | NO | Auto increment |
-| code | VARCHAR(10) | NO | 20DC, 40DC, 40HC, 20RF, ... |
-| name | VARCHAR(50) | NO | Tên đầy đủ |
-| teu | DECIMAL(3,1) | NO | TEU (20DC=1, 40HC=2) |
-| max_weight_kg | INT | YES | Trọng lượng tối đa (kg) |
-| internal_cbm | DECIMAL(5,2) | YES | Thể tích bên trong (m³) |
-| status | ENUM | NO | 'active', 'inactive' |
-
-**Table: `charge_types`** (Danh mục phí Local Services)
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | INT PK | NO | Auto increment |
-| code | VARCHAR(20) | NO | THC, BL_FEE, SEAL, DO_FEE, ... |
-| name | VARCHAR(100) | NO | Tên phí |
-| name_vi | VARCHAR(100) | YES | Tên tiếng Việt |
-| charge_category | ENUM | NO | 'origin', 'freight', 'destination', 'other' |
-| default_currency | VARCHAR(3) | YES | Đồng tiền mặc định (USD/VND) |
-| default_unit | VARCHAR(20) | YES | Đơn vị mặc định (per_cont, per_bl, ...) |
-| note | TEXT | YES | Mô tả |
-| status | ENUM | NO | 'active', 'inactive' |
-
-**Table: `currencies`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | INT PK | NO | Auto increment |
-| code | VARCHAR(3) | NO | USD, VND, EUR, ... |
-| name | VARCHAR(50) | NO | Tên đồng tiền |
-| symbol | VARCHAR(5) | YES | $, ₫, €, ... |
-
-**Table: `exchange_rates`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| from_currency | VARCHAR(3) | NO | Đồng tiền nguồn |
-| to_currency | VARCHAR(3) | NO | Đồng tiền đích |
-| rate | DECIMAL(15,4) | NO | Tỷ giá |
-| effective_date | DATE | NO | Ngày hiệu lực |
-| created_by | INT FK | YES | FK → users.id |
-| created_at | TIMESTAMP | NO | |
+> 📌 Chi tiết cấu trúc từng table xem tại [Mục 11 — Thiết kế Database tổng hợp](#11-thiết-kế-database-tổng-hợp)
 
 ---
 
@@ -381,53 +246,14 @@
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-#### Database Tables — Pricing
+#### Database Tables sử dụng
 
-**Table: `rate_cards`** (Bảng giá cước)
+| Table | Mô tả |
+|---|---|
+| `rate_cards` | Bảng giá cước theo tuyến / hãng tàu / container |
+| `pricing_requests` | Yêu cầu báo giá từ Sales → Pricing |
 
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| carrier_id | BIGINT FK | NO | FK → carriers.id |
-| pol_id | BIGINT FK | NO | FK → ports.id (cảng xếp) |
-| pod_id | BIGINT FK | NO | FK → ports.id (cảng dỡ) |
-| container_type_id | INT FK | NO | FK → container_types.id |
-| service_type | ENUM | NO | 'fcl', 'lcl', 'air' |
-| rate | DECIMAL(12,2) | NO | Giá cước |
-| currency | VARCHAR(3) | NO | USD, VND, EUR |
-| unit | VARCHAR(20) | NO | 'per_cont', 'per_cbm', 'per_kg' |
-| valid_from | DATE | NO | Ngày bắt đầu hiệu lực |
-| valid_to | DATE | NO | Ngày hết hạn |
-| transit_days | INT | YES | Số ngày vận chuyển |
-| free_time_days | INT | YES | Số ngày miễn phí |
-| transshipment_port_id | BIGINT FK | YES | FK → ports.id (cảng trung chuyển) |
-| note | TEXT | YES | Ghi chú |
-| status | ENUM | NO | 'active', 'expired', 'draft' |
-| created_by | INT FK | NO | FK → users.id |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `pricing_requests`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| code | VARCHAR(20) | NO | Mã yêu cầu (PRQ-00001) |
-| requested_by | INT FK | NO | FK → users.id (Sales gửi) |
-| pol_id | BIGINT FK | NO | FK → ports.id |
-| pod_id | BIGINT FK | NO | FK → ports.id |
-| container_type_id | INT FK | YES | FK → container_types.id |
-| service_type | ENUM | NO | 'fcl', 'lcl', 'air' |
-| commodity | VARCHAR(255) | YES | Mô tả hàng hóa |
-| customer_id | BIGINT FK | YES | FK → customers.id |
-| note | TEXT | YES | Ghi chú Sales |
-| status | ENUM | NO | 'pending', 'processing', 'completed', 'cancelled' |
-| assigned_to | INT FK | YES | FK → users.id (Pricing xử lý) |
-| response_note | TEXT | YES | Phản hồi của Pricing |
-| rate_card_id | BIGINT FK | YES | FK → rate_cards.id (giá đã cập nhật) |
-| completed_at | TIMESTAMP | YES | Ngày hoàn tất |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
+> 📌 Chi tiết cấu trúc từng table xem tại [Mục 11 — Thiết kế Database tổng hợp](#11-thiết-kế-database-tổng-hợp)
 
 ### 3.4. Điều kiện nghiệp vụ — Pricing
 
@@ -543,59 +369,14 @@
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-#### Database Tables — Quotation
+#### Database Tables sử dụng
 
-**Table: `quotations`**
+| Table | Mô tả |
+|---|---|
+| `quotations` | Báo giá |
+| `quotation_charges` | Chi tiết phí local trên báo giá |
 
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| code | VARCHAR(20) | NO | Mã báo giá (QT-2026-00125) |
-| customer_id | BIGINT FK | NO | FK → customers.id |
-| contact_person | VARCHAR(100) | YES | Người liên hệ |
-| incoterms | VARCHAR(10) | NO | FOB, CIF, DDP, ... |
-| pol_id | BIGINT FK | NO | FK → ports.id |
-| pod_id | BIGINT FK | NO | FK → ports.id |
-| service_type | ENUM | NO | 'fcl', 'lcl', 'air' |
-| container_type_id | INT FK | YES | FK → container_types.id |
-| container_qty | INT | YES | Số lượng container |
-| commodity | VARCHAR(255) | YES | Mô tả hàng hóa |
-| rate_card_id | BIGINT FK | YES | FK → rate_cards.id (giá cước đã chọn) |
-| carrier_id | BIGINT FK | YES | FK → carriers.id |
-| freight_rate | DECIMAL(12,2) | YES | Giá cước / đơn vị |
-| freight_currency | VARCHAR(3) | YES | Đồng tiền cước |
-| freight_unit | VARCHAR(20) | YES | Đơn vị tính cước |
-| total_freight | DECIMAL(15,2) | YES | Tổng cước = rate × qty |
-| total_local_usd | DECIMAL(15,2) | YES | Tổng phí local (USD) |
-| total_local_vnd | DECIMAL(18,0) | YES | Tổng phí local (VND) |
-| grand_total_usd | DECIMAL(15,2) | YES | Tổng cộng (USD) |
-| grand_total_vnd | DECIMAL(18,0) | YES | Tổng cộng (VND) |
-| transit_days | INT | YES | Thời gian vận chuyển |
-| free_time_days | INT | YES | Free time |
-| payment_terms | VARCHAR(100) | YES | Điều kiện thanh toán |
-| validity_date | DATE | NO | Ngày hết hạn báo giá |
-| note | TEXT | YES | Ghi chú |
-| status | ENUM | NO | 'draft', 'sent', 'accepted', 'rejected', 'negotiating', 'expired' |
-| pricing_request_id | BIGINT FK | YES | FK → pricing_requests.id (nếu có) |
-| created_by | INT FK | NO | FK → users.id |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `quotation_charges`** (Chi tiết phí local trên báo giá)
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| quotation_id | BIGINT FK | NO | FK → quotations.id |
-| charge_type_id | INT FK | NO | FK → charge_types.id |
-| charge_name | VARCHAR(100) | NO | Tên phí (có thể ghi đè) |
-| unit_price | DECIMAL(12,2) | NO | Đơn giá |
-| unit | VARCHAR(20) | NO | Đơn vị (per_cont, per_bl, ...) |
-| quantity | INT | NO | Số lượng |
-| currency | VARCHAR(3) | NO | USD, VND |
-| amount | DECIMAL(15,2) | NO | Thành tiền = unit_price × quantity |
-| note | TEXT | YES | Ghi chú |
-| sort_order | INT | YES | Thứ tự hiển thị |
+> 📌 Chi tiết cấu trúc từng table xem tại [Mục 11 — Thiết kế Database tổng hợp](#11-thiết-kế-database-tổng-hợp)
 
 ### 4.4. Điều kiện nghiệp vụ — Quotation
 
@@ -690,85 +471,15 @@ Draft → Booking → Confirmed → In Transit → Arrived → Customs → Deliv
   └─ Mới tạo / nháp
 ```
 
-#### Database Tables — Shipment
+#### Database Tables sử dụng
 
-**Table: `shipments`**
+| Table | Mô tả |
+|---|---|
+| `shipments` | Lô hàng (thông tin chính) |
+| `shipment_containers` | Container theo từng shipment |
+| `shipment_timeline` | Lịch sử trạng thái shipment |
 
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| code | VARCHAR(20) | NO | Mã shipment (SHP-2026-00089) |
-| quotation_id | BIGINT FK | YES | FK → quotations.id |
-| shipment_type | ENUM | NO | 'export', 'import' |
-| service_type | ENUM | NO | 'fcl', 'lcl', 'air' |
-| customer_id | BIGINT FK | NO | FK → customers.id (KH chính) |
-| shipper_id | BIGINT FK | NO | FK → customers.id |
-| consignee_id | BIGINT FK | NO | FK → customers.id |
-| notify_party | VARCHAR(255) | YES | Tên notify party |
-| agent_id | BIGINT FK | YES | FK → overseas_agents.id |
-| sales_id | INT FK | YES | FK → users.id (Sales phụ trách) |
-| incoterms | VARCHAR(10) | YES | FOB, CIF, DDP, ... |
-| pol_id | BIGINT FK | NO | FK → ports.id |
-| pod_id | BIGINT FK | NO | FK → ports.id |
-| place_of_receipt | VARCHAR(200) | YES | Nơi nhận hàng |
-| place_of_delivery | VARCHAR(200) | YES | Nơi giao hàng |
-| commodity | VARCHAR(255) | YES | Mô tả hàng hóa |
-| hs_code | VARCHAR(20) | YES | Mã HS |
-| gross_weight_kg | DECIMAL(12,2) | YES | Trọng lượng tổng (KGS) |
-| volume_cbm | DECIMAL(10,3) | YES | Thể tích (CBM) |
-| package_qty | INT | YES | Số kiện |
-| package_type | VARCHAR(50) | YES | Loại kiện (Cartons, Pallets, ...) |
-| carrier_id | BIGINT FK | YES | FK → carriers.id |
-| vessel_name | VARCHAR(100) | YES | Tên tàu |
-| voyage_no | VARCHAR(50) | YES | Số chuyến |
-| etd | DATE | YES | Estimated Time of Departure |
-| eta | DATE | YES | Estimated Time of Arrival |
-| atd | DATE | YES | Actual Time of Departure |
-| ata | DATE | YES | Actual Time of Arrival |
-| mbl_no | VARCHAR(50) | YES | Số MBL |
-| hbl_no | VARCHAR(50) | YES | Số HBL |
-| booking_no | VARCHAR(50) | YES | Số booking |
-| freight_terms | ENUM | YES | 'prepaid', 'collect' |
-| bl_type | ENUM | YES | 'original', 'surrendered', 'seaway_bill' |
-| si_cutoff | DATETIME | YES | Hạn gửi SI |
-| vgm_cutoff | DATETIME | YES | Hạn gửi VGM |
-| cargo_closing | DATETIME | YES | Hạn đóng hàng |
-| note | TEXT | YES | Ghi chú |
-| status | ENUM | NO | 'draft','booking','confirmed','in_transit','arrived','customs','delivered','closed','cancelled' |
-| created_by | INT FK | NO | FK → users.id |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `shipment_containers`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| shipment_id | BIGINT FK | NO | FK → shipments.id |
-| container_no | VARCHAR(20) | YES | Mã container (MSKU1234567) |
-| seal_no | VARCHAR(20) | YES | Mã seal |
-| container_type_id | INT FK | NO | FK → container_types.id |
-| gross_weight_kg | DECIMAL(10,2) | YES | Trọng lượng |
-| tare_weight_kg | DECIMAL(10,2) | YES | Trọng lượng vỏ |
-| vgm_weight_kg | DECIMAL(10,2) | YES | VGM |
-| volume_cbm | DECIMAL(8,3) | YES | Thể tích |
-| package_qty | INT | YES | Số kiện trong cont |
-| status | ENUM | YES | 'empty_pickup','loading','gate_in','on_board','discharged','delivered','returned' |
-| note | TEXT | YES | Ghi chú |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `shipment_timeline`** (Lịch sử trạng thái)
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| shipment_id | BIGINT FK | NO | FK → shipments.id |
-| status | VARCHAR(30) | NO | Trạng thái |
-| description | TEXT | YES | Mô tả chi tiết |
-| event_date | DATETIME | NO | Ngày sự kiện |
-| created_by | INT FK | NO | FK → users.id |
-| created_at | TIMESTAMP | NO | |
+> 📌 Chi tiết cấu trúc từng table xem tại [Mục 11 — Thiết kế Database tổng hợp](#11-thiết-kế-database-tổng-hợp)
 
 ---
 
@@ -818,30 +529,13 @@ Draft → Booking → Confirmed → In Transit → Arrived → Customs → Deliv
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-#### Database Tables — Trucking
+#### Database Tables sử dụng
 
-**Table: `trucking_assignments`**
+| Table | Mô tả |
+|---|---|
+| `trucking_assignments` | Phân công xe cho từng container |
 
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| shipment_id | BIGINT FK | NO | FK → shipments.id |
-| container_id | BIGINT FK | NO | FK → shipment_containers.id |
-| trucking_company_id | BIGINT FK | NO | FK → trucking_companies.id |
-| driver_name | VARCHAR(100) | NO | Tên tài xế |
-| driver_phone | VARCHAR(20) | NO | SĐT tài xế |
-| vehicle_plate | VARCHAR(20) | YES | Biển số xe |
-| pickup_location | VARCHAR(255) | NO | Điểm lấy hàng |
-| pickup_date | DATE | NO | Ngày lấy hàng |
-| delivery_location | VARCHAR(255) | YES | Điểm trả hàng |
-| delivery_date | DATE | YES | Ngày giao |
-| cost | DECIMAL(15,2) | YES | Chi phí trucking |
-| cost_currency | VARCHAR(3) | YES | VND / USD |
-| status | ENUM | NO | 'pending', 'picking_up', 'in_transit', 'delivered', 'cancelled' |
-| note | TEXT | YES | Ghi chú |
-| created_by | INT FK | NO | FK → users.id |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
+> 📌 Chi tiết cấu trúc từng table xem tại [Mục 11 — Thiết kế Database tổng hợp](#11-thiết-kế-database-tổng-hợp)
 
 ---
 
@@ -887,43 +581,14 @@ Draft → Booking → Confirmed → In Transit → Arrived → Customs → Deliv
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-#### Database Tables — Documentation
+#### Database Tables sử dụng
 
-**Table: `shipment_documents`**
+| Table | Mô tả |
+|---|---|
+| `shipment_documents` | Chứng từ theo shipment (upload, checklist) |
+| `customs_declarations` | Chi tiết tờ khai hải quan |
 
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| shipment_id | BIGINT FK | NO | FK → shipments.id |
-| document_type | ENUM | NO | 'mbl','hbl','invoice','packing_list','co','customs_dec','do','arrival_notice','pre_alert','si','other' |
-| document_no | VARCHAR(50) | YES | Số chứng từ |
-| issue_date | DATE | YES | Ngày phát hành |
-| file_path | VARCHAR(500) | YES | Đường dẫn file upload |
-| file_name | VARCHAR(255) | YES | Tên file |
-| note | TEXT | YES | Ghi chú |
-| status | ENUM | NO | 'pending', 'received', 'issued', 'sent', 'cleared' |
-| created_by | INT FK | NO | FK → users.id |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `customs_declarations`** (Chi tiết tờ khai hải quan)
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| shipment_id | BIGINT FK | NO | FK → shipments.id |
-| declaration_no | VARCHAR(30) | YES | Số tờ khai |
-| declaration_date | DATE | YES | Ngày đăng ký |
-| declaration_type | ENUM | NO | 'export', 'import' |
-| customs_office | VARCHAR(100) | YES | Chi cục hải quan |
-| channel | ENUM | YES | 'green', 'yellow', 'red' |
-| tax_amount | DECIMAL(15,2) | YES | Tiền thuế |
-| tax_currency | VARCHAR(3) | YES | VND |
-| clearance_date | DATE | YES | Ngày thông quan |
-| status | ENUM | NO | 'draft', 'registered', 'checking', 'cleared', 'cancelled' |
-| note | TEXT | YES | Ghi chú |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
+> 📌 Chi tiết cấu trúc từng table xem tại [Mục 11 — Thiết kế Database tổng hợp](#11-thiết-kế-database-tổng-hợp)
 
 ---
 
@@ -990,80 +655,16 @@ Draft → Booking → Confirmed → In Transit → Arrived → Customs → Deliv
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-#### Database Tables — Accounting
+#### Database Tables sử dụng
 
-**Table: `debit_notes`**
+| Table | Mô tả |
+|---|---|
+| `debit_notes` | Phiếu thu khách hàng |
+| `debit_note_items` | Chi tiết dòng phí trên phiếu thu |
+| `credit_notes` | Phiếu chi nhà cung cấp |
+| `credit_note_items` | Chi tiết dòng phí trên phiếu chi |
 
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| code | VARCHAR(30) | NO | Mã DN (DN-2026-00089-01) |
-| shipment_id | BIGINT FK | NO | FK → shipments.id |
-| customer_id | BIGINT FK | NO | FK → customers.id |
-| bl_no | VARCHAR(50) | YES | Số B/L |
-| issue_date | DATE | NO | Ngày lập |
-| due_date | DATE | YES | Ngày đến hạn thanh toán |
-| total_usd | DECIMAL(15,2) | YES | Tổng USD |
-| total_vnd | DECIMAL(18,0) | YES | Tổng VND |
-| exchange_rate | DECIMAL(15,4) | YES | Tỷ giá áp dụng |
-| payment_status | ENUM | NO | 'unpaid', 'partial', 'paid' |
-| paid_amount_usd | DECIMAL(15,2) | YES | Đã thu USD |
-| paid_amount_vnd | DECIMAL(18,0) | YES | Đã thu VND |
-| payment_date | DATE | YES | Ngày thu tiền |
-| vat_invoice_no | VARCHAR(30) | YES | Số hóa đơn VAT |
-| vat_invoice_date | DATE | YES | Ngày xuất VAT |
-| bank_account | VARCHAR(50) | YES | TK ngân hàng |
-| note | TEXT | YES | Ghi chú |
-| created_by | INT FK | NO | FK → users.id |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `debit_note_items`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| debit_note_id | BIGINT FK | NO | FK → debit_notes.id |
-| charge_type_id | INT FK | YES | FK → charge_types.id |
-| description | VARCHAR(200) | NO | Mô tả chi phí |
-| unit_price | DECIMAL(12,2) | NO | Đơn giá |
-| unit | VARCHAR(20) | NO | Đơn vị |
-| quantity | INT | NO | Số lượng |
-| currency | VARCHAR(3) | NO | USD / VND |
-| amount | DECIMAL(15,2) | NO | Thành tiền |
-| sort_order | INT | YES | Thứ tự |
-
-**Table: `credit_notes`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| code | VARCHAR(30) | NO | Mã CN |
-| shipment_id | BIGINT FK | NO | FK → shipments.id |
-| vendor_type | ENUM | NO | 'carrier', 'trucking', 'agent', 'customs_broker', 'port', 'other' |
-| vendor_id | BIGINT | YES | ID nhà cung cấp (tùy type) |
-| vendor_name | VARCHAR(200) | NO | Tên nhà cung cấp |
-| vendor_invoice_no | VARCHAR(50) | YES | Số HĐ nhà cung cấp |
-| issue_date | DATE | NO | Ngày lập |
-| total_usd | DECIMAL(15,2) | YES | Tổng USD |
-| total_vnd | DECIMAL(18,0) | YES | Tổng VND |
-| payment_status | ENUM | NO | 'unpaid', 'partial', 'paid' |
-| paid_date | DATE | YES | Ngày thanh toán |
-| note | TEXT | YES | Ghi chú |
-| created_by | INT FK | NO | FK → users.id |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `credit_note_items`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| credit_note_id | BIGINT FK | NO | FK → credit_notes.id |
-| description | VARCHAR(200) | NO | Mô tả chi phí |
-| amount | DECIMAL(15,2) | NO | Số tiền |
-| currency | VARCHAR(3) | NO | USD / VND |
-| sort_order | INT | YES | Thứ tự |
+> 📌 Chi tiết cấu trúc từng table xem tại [Mục 11 — Thiết kế Database tổng hợp](#11-thiết-kế-database-tổng-hợp)
 
 ---
 
@@ -1150,80 +751,18 @@ Draft → Booking → Confirmed → In Transit → Arrived → Customs → Deliv
 > **Own** = Chỉ xem của mình  
 > **—** = Không truy cập
 
-#### Database Tables — Users
+#### Database Tables sử dụng
 
-**Table: `users`**
+| Table | Mô tả |
+|---|---|
+| `users` | Tài khoản nhân viên |
+| `roles` | Vai trò (Admin, Sales, CS, ...) |
+| `permissions` | Quyền hệ thống |
+| `role_permissions` | Gán quyền cho vai trò |
+| `activity_logs` | Nhật ký hoạt động |
+| `notifications` | Thông báo nội bộ |
 
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | INT PK | NO | Auto increment |
-| username | VARCHAR(50) | NO | Tên đăng nhập (unique) |
-| email | VARCHAR(100) | NO | Email (unique) |
-| password_hash | VARCHAR(255) | NO | Mật khẩu đã hash |
-| full_name | VARCHAR(100) | NO | Họ tên |
-| phone | VARCHAR(20) | YES | SĐT |
-| role_id | INT FK | NO | FK → roles.id |
-| department | VARCHAR(50) | YES | Phòng ban |
-| status | ENUM | NO | 'active', 'inactive' |
-| last_login | TIMESTAMP | YES | Lần đăng nhập cuối |
-| created_at | TIMESTAMP | NO | |
-| updated_at | TIMESTAMP | YES | |
-
-**Table: `roles`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | INT PK | NO | Auto increment |
-| code | VARCHAR(20) | NO | admin, manager, sales, pricing, cs, docs, accountant |
-| name | VARCHAR(50) | NO | Tên vai trò |
-| description | TEXT | YES | Mô tả |
-
-**Table: `permissions`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | INT PK | NO | Auto increment |
-| module | VARCHAR(50) | NO | master_data, pricing, quotation, shipment, ... |
-| action | VARCHAR(20) | NO | create, read, update, delete |
-| description | VARCHAR(200) | YES | Mô tả |
-
-**Table: `role_permissions`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| role_id | INT FK | NO | FK → roles.id |
-| permission_id | INT FK | NO | FK → permissions.id |
-| scope | ENUM | YES | 'all', 'own', 'department' |
-| PK | (role_id, permission_id) | | Composite PK |
-
-**Table: `activity_logs`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| user_id | INT FK | NO | FK → users.id |
-| action | VARCHAR(50) | NO | create, update, delete, login, export, ... |
-| module | VARCHAR(50) | NO | Module liên quan |
-| record_id | BIGINT | YES | ID bản ghi |
-| record_type | VARCHAR(50) | YES | Loại bản ghi |
-| old_values | JSON | YES | Giá trị cũ |
-| new_values | JSON | YES | Giá trị mới |
-| ip_address | VARCHAR(45) | YES | IP |
-| created_at | TIMESTAMP | NO | |
-
-**Table: `notifications`**
-
-| Cột | Kiểu | Null | Mô tả |
-|---|---|---|---|
-| id | BIGINT PK | NO | Auto increment |
-| user_id | INT FK | NO | FK → users.id (người nhận) |
-| title | VARCHAR(200) | NO | Tiêu đề |
-| message | TEXT | NO | Nội dung |
-| type | VARCHAR(30) | YES | pricing_request, shipment_update, payment, ... |
-| reference_id | BIGINT | YES | ID liên quan |
-| reference_type | VARCHAR(50) | YES | Loại liên quan |
-| is_read | BOOLEAN | NO | Đã đọc chưa |
-| created_at | TIMESTAMP | NO | |
+> 📌 Chi tiết cấu trúc từng table xem tại [Mục 11 — Thiết kế Database tổng hợp](#11-thiết-kế-database-tổng-hợp)
 
 ---
 
@@ -1266,7 +805,618 @@ Draft → Booking → Confirmed → In Transit → Arrived → Customs → Deliv
 
 > **Tổng: 30 tables**
 
-### 11.2. Sơ đồ quan hệ chính (ERD tóm tắt)
+---
+
+### 11.2. Chi tiết cấu trúc từng Table
+
+#### 11.2.1. MASTER DATA
+
+**Table: `countries`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | INT PK | NO | Auto increment |
+| code | VARCHAR(3) | NO | Mã quốc gia (VN, US, JP, ...) |
+| name | VARCHAR(100) | NO | Tên quốc gia |
+| name_vi | VARCHAR(100) | YES | Tên tiếng Việt |
+
+---
+
+**Table: `ports`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| code | VARCHAR(10) | NO | Mã cảng UN/LOCODE (VNSGN, USLAX, ...) |
+| name | VARCHAR(200) | NO | Tên cảng |
+| port_type | ENUM | NO | 'seaport', 'airport', 'icd', 'depot' |
+| country_id | INT FK | NO | FK → countries.id |
+| city | VARCHAR(100) | YES | Thành phố |
+| status | ENUM | NO | 'active', 'inactive' |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+**Table: `container_types`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | INT PK | NO | Auto increment |
+| code | VARCHAR(10) | NO | 20DC, 40DC, 40HC, 20RF, ... |
+| name | VARCHAR(50) | NO | Tên đầy đủ |
+| teu | DECIMAL(3,1) | NO | TEU (20DC=1, 40HC=2) |
+| max_weight_kg | INT | YES | Trọng lượng tối đa (kg) |
+| internal_cbm | DECIMAL(5,2) | YES | Thể tích bên trong (m³) |
+| status | ENUM | NO | 'active', 'inactive' |
+
+---
+
+**Table: `charge_types`** (Danh mục phí Local Services)
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | INT PK | NO | Auto increment |
+| code | VARCHAR(20) | NO | THC, BL_FEE, SEAL, DO_FEE, ... |
+| name | VARCHAR(100) | NO | Tên phí |
+| name_vi | VARCHAR(100) | YES | Tên tiếng Việt |
+| charge_category | ENUM | NO | 'origin', 'freight', 'destination', 'other' |
+| default_currency | VARCHAR(3) | YES | Đồng tiền mặc định (USD/VND) |
+| default_unit | VARCHAR(20) | YES | Đơn vị mặc định (per_cont, per_bl, ...) |
+| note | TEXT | YES | Mô tả |
+| status | ENUM | NO | 'active', 'inactive' |
+
+---
+
+**Table: `currencies`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | INT PK | NO | Auto increment |
+| code | VARCHAR(3) | NO | USD, VND, EUR, ... |
+| name | VARCHAR(50) | NO | Tên đồng tiền |
+| symbol | VARCHAR(5) | YES | $, ₫, €, ... |
+
+---
+
+**Table: `exchange_rates`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| from_currency | VARCHAR(3) | NO | Đồng tiền nguồn |
+| to_currency | VARCHAR(3) | NO | Đồng tiền đích |
+| rate | DECIMAL(15,4) | NO | Tỷ giá |
+| effective_date | DATE | NO | Ngày hiệu lực |
+| created_by | INT FK | YES | FK → users.id |
+| created_at | TIMESTAMP | NO | |
+
+---
+
+**Table: `customers`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| code | VARCHAR(20) | NO | Mã KH (unique, auto) |
+| company_name | VARCHAR(255) | NO | Tên công ty |
+| short_name | VARCHAR(100) | YES | Tên viết tắt |
+| customer_type | ENUM | NO | 'shipper', 'consignee', 'both' |
+| tax_code | VARCHAR(50) | YES | Mã số thuế |
+| address | TEXT | NO | Địa chỉ |
+| country_id | INT FK | NO | FK → countries.id |
+| city | VARCHAR(100) | YES | Thành phố |
+| contact_person | VARCHAR(100) | YES | Người liên hệ |
+| contact_title | VARCHAR(50) | YES | Chức vụ |
+| phone | VARCHAR(50) | NO | SĐT |
+| email | VARCHAR(100) | NO | Email |
+| website | VARCHAR(200) | YES | Website |
+| note | TEXT | YES | Ghi chú |
+| status | ENUM | NO | 'active', 'inactive' |
+| created_by | INT FK | NO | FK → users.id |
+| created_at | TIMESTAMP | NO | Ngày tạo |
+| updated_at | TIMESTAMP | YES | Ngày cập nhật |
+
+---
+
+**Table: `carriers`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| code | VARCHAR(20) | NO | Mã hãng tàu (MAERSK, MSC, ...) |
+| name | VARCHAR(255) | NO | Tên đầy đủ |
+| short_name | VARCHAR(50) | YES | Tên viết tắt |
+| carrier_type | ENUM | NO | 'ocean', 'air', 'road', 'rail' |
+| scac_code | VARCHAR(10) | YES | Mã SCAC (Standard Carrier Alpha Code) |
+| country_id | INT FK | YES | FK → countries.id |
+| address | TEXT | YES | Địa chỉ |
+| contact_person | VARCHAR(100) | YES | Người liên hệ |
+| phone | VARCHAR(50) | YES | SĐT |
+| email | VARCHAR(100) | YES | Email |
+| website | VARCHAR(200) | YES | Website |
+| note | TEXT | YES | Ghi chú |
+| status | ENUM | NO | 'active', 'inactive' |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+**Table: `trucking_companies`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| code | VARCHAR(20) | NO | Mã nhà xe |
+| company_name | VARCHAR(255) | NO | Tên công ty vận tải |
+| contact_person | VARCHAR(100) | YES | Người liên hệ |
+| phone | VARCHAR(50) | NO | SĐT |
+| email | VARCHAR(100) | YES | Email |
+| address | TEXT | YES | Địa chỉ |
+| note | TEXT | YES | Ghi chú |
+| status | ENUM | NO | 'active', 'inactive' |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+**Table: `overseas_agents`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| code | VARCHAR(20) | NO | Mã đại lý |
+| company_name | VARCHAR(255) | NO | Tên đại lý |
+| country_id | INT FK | NO | FK → countries.id |
+| city | VARCHAR(100) | YES | Thành phố |
+| address | TEXT | YES | Địa chỉ |
+| contact_person | VARCHAR(100) | YES | Người liên hệ |
+| phone | VARCHAR(50) | YES | SĐT |
+| email | VARCHAR(100) | NO | Email |
+| network | VARCHAR(100) | YES | Thuộc network nào |
+| note | TEXT | YES | Ghi chú |
+| status | ENUM | NO | 'active', 'inactive' |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+#### 11.2.2. PRICING
+
+**Table: `rate_cards`** (Bảng giá cước)
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| carrier_id | BIGINT FK | NO | FK → carriers.id |
+| pol_id | BIGINT FK | NO | FK → ports.id (cảng xếp) |
+| pod_id | BIGINT FK | NO | FK → ports.id (cảng dỡ) |
+| container_type_id | INT FK | NO | FK → container_types.id |
+| service_type | ENUM | NO | 'fcl', 'lcl', 'air' |
+| rate | DECIMAL(12,2) | NO | Giá cước |
+| currency | VARCHAR(3) | NO | USD, VND, EUR |
+| unit | VARCHAR(20) | NO | 'per_cont', 'per_cbm', 'per_kg' |
+| valid_from | DATE | NO | Ngày bắt đầu hiệu lực |
+| valid_to | DATE | NO | Ngày hết hạn |
+| transit_days | INT | YES | Số ngày vận chuyển |
+| free_time_days | INT | YES | Số ngày miễn phí |
+| transshipment_port_id | BIGINT FK | YES | FK → ports.id (cảng trung chuyển) |
+| note | TEXT | YES | Ghi chú |
+| status | ENUM | NO | 'active', 'expired', 'draft' |
+| created_by | INT FK | NO | FK → users.id |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+**Table: `pricing_requests`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| code | VARCHAR(20) | NO | Mã yêu cầu (PRQ-00001) |
+| requested_by | INT FK | NO | FK → users.id (Sales gửi) |
+| pol_id | BIGINT FK | NO | FK → ports.id |
+| pod_id | BIGINT FK | NO | FK → ports.id |
+| container_type_id | INT FK | YES | FK → container_types.id |
+| service_type | ENUM | NO | 'fcl', 'lcl', 'air' |
+| commodity | VARCHAR(255) | YES | Mô tả hàng hóa |
+| customer_id | BIGINT FK | YES | FK → customers.id |
+| note | TEXT | YES | Ghi chú Sales |
+| status | ENUM | NO | 'pending', 'processing', 'completed', 'cancelled' |
+| assigned_to | INT FK | YES | FK → users.id (Pricing xử lý) |
+| response_note | TEXT | YES | Phản hồi của Pricing |
+| rate_card_id | BIGINT FK | YES | FK → rate_cards.id (giá đã cập nhật) |
+| completed_at | TIMESTAMP | YES | Ngày hoàn tất |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+#### 11.2.3. QUOTATION
+
+**Table: `quotations`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| code | VARCHAR(20) | NO | Mã báo giá (QT-2026-00125) |
+| customer_id | BIGINT FK | NO | FK → customers.id |
+| contact_person | VARCHAR(100) | YES | Người liên hệ |
+| incoterms | VARCHAR(10) | NO | FOB, CIF, DDP, ... |
+| pol_id | BIGINT FK | NO | FK → ports.id |
+| pod_id | BIGINT FK | NO | FK → ports.id |
+| service_type | ENUM | NO | 'fcl', 'lcl', 'air' |
+| container_type_id | INT FK | YES | FK → container_types.id |
+| container_qty | INT | YES | Số lượng container |
+| commodity | VARCHAR(255) | YES | Mô tả hàng hóa |
+| rate_card_id | BIGINT FK | YES | FK → rate_cards.id (giá cước đã chọn) |
+| carrier_id | BIGINT FK | YES | FK → carriers.id |
+| freight_rate | DECIMAL(12,2) | YES | Giá cước / đơn vị |
+| freight_currency | VARCHAR(3) | YES | Đồng tiền cước |
+| freight_unit | VARCHAR(20) | YES | Đơn vị tính cước |
+| total_freight | DECIMAL(15,2) | YES | Tổng cước = rate × qty |
+| total_local_usd | DECIMAL(15,2) | YES | Tổng phí local (USD) |
+| total_local_vnd | DECIMAL(18,0) | YES | Tổng phí local (VND) |
+| grand_total_usd | DECIMAL(15,2) | YES | Tổng cộng (USD) |
+| grand_total_vnd | DECIMAL(18,0) | YES | Tổng cộng (VND) |
+| transit_days | INT | YES | Thời gian vận chuyển |
+| free_time_days | INT | YES | Free time |
+| payment_terms | VARCHAR(100) | YES | Điều kiện thanh toán |
+| validity_date | DATE | NO | Ngày hết hạn báo giá |
+| note | TEXT | YES | Ghi chú |
+| status | ENUM | NO | 'draft', 'sent', 'accepted', 'rejected', 'negotiating', 'expired' |
+| pricing_request_id | BIGINT FK | YES | FK → pricing_requests.id (nếu có) |
+| created_by | INT FK | NO | FK → users.id |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+**Table: `quotation_charges`** (Chi tiết phí local trên báo giá)
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| quotation_id | BIGINT FK | NO | FK → quotations.id |
+| charge_type_id | INT FK | NO | FK → charge_types.id |
+| charge_name | VARCHAR(100) | NO | Tên phí (có thể ghi đè) |
+| unit_price | DECIMAL(12,2) | NO | Đơn giá |
+| unit | VARCHAR(20) | NO | Đơn vị (per_cont, per_bl, ...) |
+| quantity | INT | NO | Số lượng |
+| currency | VARCHAR(3) | NO | USD, VND |
+| amount | DECIMAL(15,2) | NO | Thành tiền = unit_price × quantity |
+| note | TEXT | YES | Ghi chú |
+| sort_order | INT | YES | Thứ tự hiển thị |
+
+---
+
+#### 11.2.4. SHIPMENT
+
+**Table: `shipments`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| code | VARCHAR(20) | NO | Mã shipment (SHP-2026-00089) |
+| quotation_id | BIGINT FK | YES | FK → quotations.id |
+| shipment_type | ENUM | NO | 'export', 'import' |
+| service_type | ENUM | NO | 'fcl', 'lcl', 'air' |
+| customer_id | BIGINT FK | NO | FK → customers.id (KH chính) |
+| shipper_id | BIGINT FK | NO | FK → customers.id |
+| consignee_id | BIGINT FK | NO | FK → customers.id |
+| notify_party | VARCHAR(255) | YES | Tên notify party |
+| agent_id | BIGINT FK | YES | FK → overseas_agents.id |
+| sales_id | INT FK | YES | FK → users.id (Sales phụ trách) |
+| incoterms | VARCHAR(10) | YES | FOB, CIF, DDP, ... |
+| pol_id | BIGINT FK | NO | FK → ports.id |
+| pod_id | BIGINT FK | NO | FK → ports.id |
+| place_of_receipt | VARCHAR(200) | YES | Nơi nhận hàng |
+| place_of_delivery | VARCHAR(200) | YES | Nơi giao hàng |
+| commodity | VARCHAR(255) | YES | Mô tả hàng hóa |
+| hs_code | VARCHAR(20) | YES | Mã HS |
+| gross_weight_kg | DECIMAL(12,2) | YES | Trọng lượng tổng (KGS) |
+| volume_cbm | DECIMAL(10,3) | YES | Thể tích (CBM) |
+| package_qty | INT | YES | Số kiện |
+| package_type | VARCHAR(50) | YES | Loại kiện (Cartons, Pallets, ...) |
+| carrier_id | BIGINT FK | YES | FK → carriers.id |
+| vessel_name | VARCHAR(100) | YES | Tên tàu |
+| voyage_no | VARCHAR(50) | YES | Số chuyến |
+| etd | DATE | YES | Estimated Time of Departure |
+| eta | DATE | YES | Estimated Time of Arrival |
+| atd | DATE | YES | Actual Time of Departure |
+| ata | DATE | YES | Actual Time of Arrival |
+| mbl_no | VARCHAR(50) | YES | Số MBL |
+| hbl_no | VARCHAR(50) | YES | Số HBL |
+| booking_no | VARCHAR(50) | YES | Số booking |
+| freight_terms | ENUM | YES | 'prepaid', 'collect' |
+| bl_type | ENUM | YES | 'original', 'surrendered', 'seaway_bill' |
+| si_cutoff | DATETIME | YES | Hạn gửi SI |
+| vgm_cutoff | DATETIME | YES | Hạn gửi VGM |
+| cargo_closing | DATETIME | YES | Hạn đóng hàng |
+| note | TEXT | YES | Ghi chú |
+| status | ENUM | NO | 'draft','booking','confirmed','in_transit','arrived','customs','delivered','closed','cancelled' |
+| created_by | INT FK | NO | FK → users.id |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+**Table: `shipment_containers`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| shipment_id | BIGINT FK | NO | FK → shipments.id |
+| container_no | VARCHAR(20) | YES | Mã container (MSKU1234567) |
+| seal_no | VARCHAR(20) | YES | Mã seal |
+| container_type_id | INT FK | NO | FK → container_types.id |
+| gross_weight_kg | DECIMAL(10,2) | YES | Trọng lượng |
+| tare_weight_kg | DECIMAL(10,2) | YES | Trọng lượng vỏ |
+| vgm_weight_kg | DECIMAL(10,2) | YES | VGM |
+| volume_cbm | DECIMAL(8,3) | YES | Thể tích |
+| package_qty | INT | YES | Số kiện trong cont |
+| status | ENUM | YES | 'empty_pickup','loading','gate_in','on_board','discharged','delivered','returned' |
+| note | TEXT | YES | Ghi chú |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+**Table: `shipment_timeline`** (Lịch sử trạng thái)
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| shipment_id | BIGINT FK | NO | FK → shipments.id |
+| status | VARCHAR(30) | NO | Trạng thái |
+| description | TEXT | YES | Mô tả chi tiết |
+| event_date | DATETIME | NO | Ngày sự kiện |
+| created_by | INT FK | NO | FK → users.id |
+| created_at | TIMESTAMP | NO | |
+
+---
+
+#### 11.2.5. TRUCKING
+
+**Table: `trucking_assignments`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| shipment_id | BIGINT FK | NO | FK → shipments.id |
+| container_id | BIGINT FK | NO | FK → shipment_containers.id |
+| trucking_company_id | BIGINT FK | NO | FK → trucking_companies.id |
+| driver_name | VARCHAR(100) | NO | Tên tài xế |
+| driver_phone | VARCHAR(20) | NO | SĐT tài xế |
+| vehicle_plate | VARCHAR(20) | YES | Biển số xe |
+| pickup_location | VARCHAR(255) | NO | Điểm lấy hàng |
+| pickup_date | DATE | NO | Ngày lấy hàng |
+| delivery_location | VARCHAR(255) | YES | Điểm trả hàng |
+| delivery_date | DATE | YES | Ngày giao |
+| cost | DECIMAL(15,2) | YES | Chi phí trucking |
+| cost_currency | VARCHAR(3) | YES | VND / USD |
+| status | ENUM | NO | 'pending', 'picking_up', 'in_transit', 'delivered', 'cancelled' |
+| note | TEXT | YES | Ghi chú |
+| created_by | INT FK | NO | FK → users.id |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+#### 11.2.6. DOCUMENTATION
+
+**Table: `shipment_documents`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| shipment_id | BIGINT FK | NO | FK → shipments.id |
+| document_type | ENUM | NO | 'mbl','hbl','invoice','packing_list','co','customs_dec','do','arrival_notice','pre_alert','si','other' |
+| document_no | VARCHAR(50) | YES | Số chứng từ |
+| issue_date | DATE | YES | Ngày phát hành |
+| file_path | VARCHAR(500) | YES | Đường dẫn file upload |
+| file_name | VARCHAR(255) | YES | Tên file |
+| note | TEXT | YES | Ghi chú |
+| status | ENUM | NO | 'pending', 'received', 'issued', 'sent', 'cleared' |
+| created_by | INT FK | NO | FK → users.id |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+**Table: `customs_declarations`** (Chi tiết tờ khai hải quan)
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| shipment_id | BIGINT FK | NO | FK → shipments.id |
+| declaration_no | VARCHAR(30) | YES | Số tờ khai |
+| declaration_date | DATE | YES | Ngày đăng ký |
+| declaration_type | ENUM | NO | 'export', 'import' |
+| customs_office | VARCHAR(100) | YES | Chi cục hải quan |
+| channel | ENUM | YES | 'green', 'yellow', 'red' |
+| tax_amount | DECIMAL(15,2) | YES | Tiền thuế |
+| tax_currency | VARCHAR(3) | YES | VND |
+| clearance_date | DATE | YES | Ngày thông quan |
+| status | ENUM | NO | 'draft', 'registered', 'checking', 'cleared', 'cancelled' |
+| note | TEXT | YES | Ghi chú |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+#### 11.2.7. ACCOUNTING
+
+**Table: `debit_notes`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| code | VARCHAR(30) | NO | Mã DN (DN-2026-00089-01) |
+| shipment_id | BIGINT FK | NO | FK → shipments.id |
+| customer_id | BIGINT FK | NO | FK → customers.id |
+| bl_no | VARCHAR(50) | YES | Số B/L |
+| issue_date | DATE | NO | Ngày lập |
+| due_date | DATE | YES | Ngày đến hạn thanh toán |
+| total_usd | DECIMAL(15,2) | YES | Tổng USD |
+| total_vnd | DECIMAL(18,0) | YES | Tổng VND |
+| exchange_rate | DECIMAL(15,4) | YES | Tỷ giá áp dụng |
+| payment_status | ENUM | NO | 'unpaid', 'partial', 'paid' |
+| paid_amount_usd | DECIMAL(15,2) | YES | Đã thu USD |
+| paid_amount_vnd | DECIMAL(18,0) | YES | Đã thu VND |
+| payment_date | DATE | YES | Ngày thu tiền |
+| vat_invoice_no | VARCHAR(30) | YES | Số hóa đơn VAT |
+| vat_invoice_date | DATE | YES | Ngày xuất VAT |
+| bank_account | VARCHAR(50) | YES | TK ngân hàng |
+| note | TEXT | YES | Ghi chú |
+| created_by | INT FK | NO | FK → users.id |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+**Table: `debit_note_items`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| debit_note_id | BIGINT FK | NO | FK → debit_notes.id |
+| charge_type_id | INT FK | YES | FK → charge_types.id |
+| description | VARCHAR(200) | NO | Mô tả chi phí |
+| unit_price | DECIMAL(12,2) | NO | Đơn giá |
+| unit | VARCHAR(20) | NO | Đơn vị |
+| quantity | INT | NO | Số lượng |
+| currency | VARCHAR(3) | NO | USD / VND |
+| amount | DECIMAL(15,2) | NO | Thành tiền |
+| sort_order | INT | YES | Thứ tự |
+
+---
+
+**Table: `credit_notes`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| code | VARCHAR(30) | NO | Mã CN |
+| shipment_id | BIGINT FK | NO | FK → shipments.id |
+| vendor_type | ENUM | NO | 'carrier', 'trucking', 'agent', 'customs_broker', 'port', 'other' |
+| vendor_id | BIGINT | YES | ID nhà cung cấp (tùy type) |
+| vendor_name | VARCHAR(200) | NO | Tên nhà cung cấp |
+| vendor_invoice_no | VARCHAR(50) | YES | Số HĐ nhà cung cấp |
+| issue_date | DATE | NO | Ngày lập |
+| total_usd | DECIMAL(15,2) | YES | Tổng USD |
+| total_vnd | DECIMAL(18,0) | YES | Tổng VND |
+| payment_status | ENUM | NO | 'unpaid', 'partial', 'paid' |
+| paid_date | DATE | YES | Ngày thanh toán |
+| note | TEXT | YES | Ghi chú |
+| created_by | INT FK | NO | FK → users.id |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+**Table: `credit_note_items`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| credit_note_id | BIGINT FK | NO | FK → credit_notes.id |
+| description | VARCHAR(200) | NO | Mô tả chi phí |
+| amount | DECIMAL(15,2) | NO | Số tiền |
+| currency | VARCHAR(3) | NO | USD / VND |
+| sort_order | INT | YES | Thứ tự |
+
+---
+
+#### 11.2.8. USER MANAGEMENT
+
+**Table: `users`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | INT PK | NO | Auto increment |
+| username | VARCHAR(50) | NO | Tên đăng nhập (unique) |
+| email | VARCHAR(100) | NO | Email (unique) |
+| password_hash | VARCHAR(255) | NO | Mật khẩu đã hash |
+| full_name | VARCHAR(100) | NO | Họ tên |
+| phone | VARCHAR(20) | YES | SĐT |
+| role_id | INT FK | NO | FK → roles.id |
+| department | VARCHAR(50) | YES | Phòng ban |
+| status | ENUM | NO | 'active', 'inactive' |
+| last_login | TIMESTAMP | YES | Lần đăng nhập cuối |
+| created_at | TIMESTAMP | NO | |
+| updated_at | TIMESTAMP | YES | |
+
+---
+
+**Table: `roles`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | INT PK | NO | Auto increment |
+| code | VARCHAR(20) | NO | admin, manager, sales, pricing, cs, docs, accountant |
+| name | VARCHAR(50) | NO | Tên vai trò |
+| description | TEXT | YES | Mô tả |
+
+---
+
+**Table: `permissions`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | INT PK | NO | Auto increment |
+| module | VARCHAR(50) | NO | master_data, pricing, quotation, shipment, ... |
+| action | VARCHAR(20) | NO | create, read, update, delete |
+| description | VARCHAR(200) | YES | Mô tả |
+
+---
+
+**Table: `role_permissions`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| role_id | INT FK | NO | FK → roles.id |
+| permission_id | INT FK | NO | FK → permissions.id |
+| scope | ENUM | YES | 'all', 'own', 'department' |
+| PK | (role_id, permission_id) | | Composite PK |
+
+---
+
+**Table: `activity_logs`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| user_id | INT FK | NO | FK → users.id |
+| action | VARCHAR(50) | NO | create, update, delete, login, export, ... |
+| module | VARCHAR(50) | NO | Module liên quan |
+| record_id | BIGINT | YES | ID bản ghi |
+| record_type | VARCHAR(50) | YES | Loại bản ghi |
+| old_values | JSON | YES | Giá trị cũ |
+| new_values | JSON | YES | Giá trị mới |
+| ip_address | VARCHAR(45) | YES | IP |
+| created_at | TIMESTAMP | NO | |
+
+---
+
+**Table: `notifications`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| id | BIGINT PK | NO | Auto increment |
+| user_id | INT FK | NO | FK → users.id (người nhận) |
+| title | VARCHAR(200) | NO | Tiêu đề |
+| message | TEXT | NO | Nội dung |
+| type | VARCHAR(30) | YES | pricing_request, shipment_update, payment, ... |
+| reference_id | BIGINT | YES | ID liên quan |
+| reference_type | VARCHAR(50) | YES | Loại liên quan |
+| is_read | BOOLEAN | NO | Đã đọc chưa |
+| created_at | TIMESTAMP | NO | |
+
+---
+
+### 11.3. Sơ đồ quan hệ chính (ERD tóm tắt)
 
 ```
 countries ──(1:N)──▶ ports
