@@ -48,6 +48,10 @@
 | **Docs** | Chứng từ | Quản lý chứng từ, khai hải quan |
 | **Accountant** | Kế toán | Debit/Credit Note, Profit/Loss, công nợ |
 
+> Ghi chú:
+> - 1 nhân viên (user) co the duoc gan nhieu role.
+> - Quyen thuc te cua user = tong hop (UNION) quyen tu tat ca role dang duoc gan.
+
 ### 1.3. Sơ đồ module
 
 ```
@@ -756,6 +760,7 @@ Draft → Booking → Confirmed → In Transit → Arrived → Customs → Deliv
 | Table | Mô tả |
 |---|---|
 | `users` | Tài khoản nhân viên |
+| `user_roles` | Gan nhieu role cho 1 user |
 | `roles` | Vai trò (Admin, Sales, CS, ...) |
 | `permissions` | Quyền hệ thống |
 | `role_permissions` | Gán quyền cho vai trò |
@@ -763,6 +768,77 @@ Draft → Booking → Confirmed → In Transit → Arrived → Customs → Deliv
 | `notifications` | Thông báo nội bộ |
 
 > 📌 Chi tiết cấu trúc từng table xem tại [Mục 11 — Thiết kế Database tổng hợp](#11-thiết-kế-database-tổng-hợp)
+
+### 10.3. Quy tắc phan quyen (multi-role)
+
+- User co the co nhieu role.
+- Quyen thuc te cua user = hop (OR/UNION) tat ca permission tu cac role.
+- Truong hop cung 1 permission co nhieu `scope` (own/department/all) thi ap dung scope rong nhat theo thu tu: `all` > `department` > `own`.
+- He thong khong can mo hinh "deny" de don gian (muon chan thi bo permission khoi tat ca role).
+
+### 10.4. Man hinh: Quan ly tai khoan (UM-01)
+
+#### Man hinh danh sach user
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  QUAN LY USER                                              [+ Them moi]   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  Tim: [____________]  Phong ban: [Tat ca ▼]  Role: [Tat ca ▼]   [Tim]      │
+├────┬──────────────┬─────────────────────┬───────────────┬────────┬─────────┤
+│STT │Username/Email │Ho ten               │Roles          │Status  │  ⚙️     │
+├────┼──────────────┼─────────────────────┼───────────────┼────────┼─────────┤
+│ 1  │lan.ntt        │Lan NTT              │Sales, CS      │Active  │✏️  🔒  │
+│ 2  │hoa.cs         │Hoa NTT              │CS             │Active  │✏️  🔒  │
+│ 3  │admin          │System Admin         │Admin          │Active  │✏️  🔒  │
+├────┴──────────────┴─────────────────────┴───────────────┴────────┴─────────┤
+│  Ghi chu: User co the co nhieu role.                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+#### Man hinh them/sua user
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  THEM / SUA USER                                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  Username:    [____________________] *                                      │
+│  Email:       [____________________] *                                      │
+│  Ho ten:      [____________________] *                                      │
+│  Phone:       [____________________]                                        │
+│  Phong ban:   [____________________]                                        │
+│  Roles:       [ ] Admin   [ ] Manager   [ ] Sales   [ ] Pricing              │
+│              [ ] CS      [ ] Docs      [ ] Accountant                        │
+│  Trang thai:  [◉ Active  ○ Inactive]                                         │
+│                                                                              │
+│  Mat khau:    [***************]  [Dat lai mat khau]                          │
+│                                                                              │
+│                              [Huy]  [Luu]                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 10.5. Man hinh: Quan ly vai tro (UM-02)
+
+#### Danh sach role
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  QUAN LY ROLE                                              [+ Them role]  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  Tim: [____________]                                                     [Tim]│
+├────┬───────────┬──────────────────────┬───────────────┬─────────────────────┤
+│STT │Code       │Ten role              │Mo ta          │  ⚙️                 │
+├────┼───────────┼──────────────────────┼───────────────┼─────────────────────┤
+│ 1  │admin      │Admin                 │Toan quyen     │✏️  🔑 Phan quyen    │
+│ 2  │sales      │Sales                 │Kinh doanh     │✏️  🔑 Phan quyen    │
+│ 3  │cs         │CS                    │Dieu hanh      │✏️  🔑 Phan quyen    │
+└────┴───────────┴──────────────────────┴───────────────┴─────────────────────┘
+```
+
+#### Gan permission cho role (UM-03)
+
+- UI theo dang cay Module -> Action (create/read/update/delete) va cho phep set `scope`.
+- Khi luu thay doi, ghi log vao `activity_logs`.
 
 ---
 
@@ -798,12 +874,13 @@ Draft → Booking → Confirmed → In Transit → Arrived → Customs → Deliv
 | 24 | `credit_note_items` | Accounting | Chi tiết phiếu chi | 6 |
 | 25 | `users` | User Mgmt | Tài khoản | 12 |
 | 26 | `roles` | User Mgmt | Vai trò | 4 |
-| 27 | `permissions` | User Mgmt | Quyền | 4 |
-| 28 | `role_permissions` | User Mgmt | Gán quyền | 3 |
-| 29 | `activity_logs` | User Mgmt | Nhật ký | 10 |
-| 30 | `notifications` | User Mgmt | Thông báo | 9 |
+| 27 | `user_roles` | User Mgmt | Gan nhieu role cho 1 user | 4 |
+| 28 | `permissions` | User Mgmt | Quyền | 4 |
+| 29 | `role_permissions` | User Mgmt | Gán quyền | 3 |
+| 30 | `activity_logs` | User Mgmt | Nhật ký | 10 |
+| 31 | `notifications` | User Mgmt | Thông báo | 9 |
 
-> **Tổng: 30 tables**
+> **Tổng: 31 tables**
 
 ---
 
@@ -1341,7 +1418,7 @@ Draft → Booking → Confirmed → In Transit → Arrived → Customs → Deliv
 | password_hash | VARCHAR(255) | NO | Mật khẩu đã hash |
 | full_name | VARCHAR(100) | NO | Họ tên |
 | phone | VARCHAR(20) | YES | SĐT |
-| role_id | INT FK | NO | FK → roles.id |
+| role_id | INT FK | YES | (Optional) Primary role (tham khao/hien thi); roles thuc te xem `user_roles` |
 | department | VARCHAR(50) | YES | Phòng ban |
 | status | ENUM | NO | 'active', 'inactive' |
 | last_login | TIMESTAMP | YES | Lần đăng nhập cuối |
@@ -1358,6 +1435,18 @@ Draft → Booking → Confirmed → In Transit → Arrived → Customs → Deliv
 | code | VARCHAR(20) | NO | admin, manager, sales, pricing, cs, docs, accountant |
 | name | VARCHAR(50) | NO | Tên vai trò |
 | description | TEXT | YES | Mô tả |
+
+---
+
+**Table: `user_roles`**
+
+| Cột | Kiểu | Null | Mô tả |
+|---|---|---|---|
+| user_id | INT FK | NO | FK → users.id |
+| role_id | INT FK | NO | FK → roles.id |
+| assigned_by | INT FK | YES | FK → users.id (Admin gan role) |
+| assigned_at | TIMESTAMP | NO | Thoi diem gan role |
+| PK | (user_id, role_id) | | Composite PK |
 
 ---
 
@@ -1454,7 +1543,8 @@ shipments ──(1:N)──▶ shipment_containers ──(1:1)──▶ trucking
           ──(1:N)──▶ debit_notes ──(1:N)──▶ debit_note_items
           ──(1:N)──▶ credit_notes ──(1:N)──▶ credit_note_items
 
-users ──(N:1)──▶ roles ──(N:M)──▶ permissions (via role_permissions)
+users ──(N:M)──▶ roles (via user_roles)
+roles ──(N:M)──▶ permissions (via role_permissions)
       ──(1:N)──▶ activity_logs
       ──(1:N)──▶ notifications
       ──(1:N)──▶ pricing_requests (requested_by / assigned_to)
