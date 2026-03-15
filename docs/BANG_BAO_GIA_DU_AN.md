@@ -62,7 +62,7 @@
 | PW-07 | Đa ngôn ngữ (i18n) | 3 ngôn ngữ (VI/EN/ZH): URL prefix, switcher, auto-detect, SEO hreflang | ___ | ___ | ___ | ___ | ___________ |
 | PW-08 | SEO & Performance | SSR, meta tags đa ngôn ngữ, sitemap, structured data, image optimize | ___ | ___ | ___ | ___ | ___________ |
 | PW-10 (không làm)| Admin CMS nội dung | Quản lý nội dung trang (dịch vụ, dự án, tuyển dụng, gallery) từ backend | ___ | ___ | ___ | ___ | ___________ |
-| | **Tổng Public Website** | | **___** | **___** | **___** | **1.5** | **1.500.000đ** |
+| | **Tổng Public Website** | | **___** | **___** | **___** | **2.5** | **2.500.000đ** |
 
 ---
 
@@ -143,7 +143,8 @@
 | LD-05 | Chuyển trạng thái lead | new → assigned → contacted → quoted → won/lost | ___ | ___ | ___ | 0.1 | ___________ |
 | LD-06 | Quản lý Lead | CRUD Lead, Gắn lead cho sales  | ___ | ___ | ___ | 0.5 | ___________ |
 | LD-07 | Lịch sử phân bổ (Audit) | Log ai được gán, lúc nào, lần thứ mấy | ___ | ___ | ___ | 0.3 | ___________ |
-| | **Tổng Lead & Round Robin** | | **___** | **___** | **___** | **1.8** | **1.800.000đ** |
+| LD-08 | Quản lý hợp đồng Lead | Tạo/sửa/xem hợp đồng gắn với lead (won), upload file HĐ, trạng thái HĐ (draft → signed → active → expired) | ___ | ___ | ___ | 1 | ___________ |
+| | **Tổng Lead & Round Robin** | | **___** | **___** | **___** | **2.8** | **2.800.000đ** |
 
 ---
 
@@ -151,49 +152,58 @@
 
 | ID | Hạng mục | Mô tả | Thời gian | Giá (VNĐ) |
 |---|---|---|---|---|
-| IF-02 | Server & Hosting (năm 1) | VPS / Cloud server chạy hệ thống | 12 tháng | ___________ |
-| IF-03 | Domain & SSL | Tên miền + chứng chỉ SSL | 12 tháng | ___________ |
-| IF-04 | File Storage (S3/MinIO) | Lưu trữ ảnh upload, CV ứng tuyển | 12 tháng | ___________ |
-| IF-06 | Bảo trì & Hỗ trợ (năm 1) | Fix bug, hỗ trợ kỹ thuật sau go-live | 12 tháng | ___________ |
-| IF-07 | Training & Tài liệu HDSD | Đào tạo nhân viên + tài liệu hướng dẫn sử dụng | ___ ngày | ___________ |
-| | **Tổng Hạ tầng** | | | **___________** |
+| IF-02 | Server & Hosting (năm 1) | VPS / Cloud server chạy hệ thống Cloud VPS 2 CPU: 3 vCPU Cores, RAM: 3GB + 0.5GB Free, Ổ Cứng: 40GB SSD + 20GB Free | 12 tháng | 2.231.000đ |
+| IF-03 | Domain & SSL | Tên miền + chứng chỉ SSL | 12 tháng | 400.000đ |
+| IF-06 | Bảo trì & Hỗ trợ (năm 1) | Fix bug, hỗ trợ kỹ thuật sau go-live | 12 tháng | 6.000.000 |
+| | **Tổng Hạ tầng** | | | **8.631.000** |
 
 ---
 
 ## 5. TỔNG KẾT BÁO GIÁ
 
 ### 5.1. Tổng hợp theo nhóm
-| | **TỔNG GIAI ĐOẠN 1** | **___** | **___** | **___** | **___** | **___________** |
 
-### 5.2. Ghi chú
+| STT | Nhóm | Tổng (ngày) | Giá (VNĐ) |
+|---|---|---|---|
+| A1 | Thiết kế UI/UX Website | 0.5 | 500.000đ |
+| A2 | Phát triển Public Website | 2.5 | 2.500.000đ |
+| B0 | Phân tích & Thiết kế tổng thể | 2 | 2.000.000đ |
+| B1 | Auth & User Management | 2 | 2.000.000đ |
+| B2 | Master Data | 2.3 | 2.300.000đ |
+| B3 | Pricing | 4.5 | 4.500.000đ |
+| B4 | Quotation | 3.2 | 3.200.000đ |
+| B5 | Lead Management & Round Robin | 2.8 | 2.800.000đ |
+| | **Tổng phát triển phần mềm** | **19.8** | **19.800.000đ** |
+| IF | Hạ tầng & Vận hành (năm 1) | — | 8.631.000đ |
+| | **TỔNG GIAI ĐOẠN 1 (bao gồm Hạ tầng năm 1)** | **19.8** | **28.431.000đ** |
+
+### 5.2. Chi tiết Hạ tầng & Vận hành
+
+| ID | Hạng mục | Thời gian | Giá (VNĐ) |
+|---|---|---|---|
+| IF-02 | Server & Hosting (Cloud VPS 2 CPU: 3 vCPU, 3GB RAM, 40GB SSD) | 12 tháng | 2.231.000đ |
+| IF-03 | Domain & SSL | 12 tháng | 400.000đ |
+| IF-06 | Bảo trì & Hỗ trợ kỹ thuật | 12 tháng | 6.000.000đ |
+| | **Tổng Hạ tầng** | | **8.631.000đ** |
+
+### 5.3. Ghi chú
 
 - **Phạm vi Giai đoạn 1:** Public Website + Auth + Master Data + Pricing + Quotation + Lead/Round Robin.
 - **Chưa bao gồm:** Shipment, Trucking, Documentation, Accounting, Reports (sẽ báo giá riêng trong Giai đoạn 2).
 - **Thiết kế (ngày)** = UI/UX design (Figma/wireframe) + phân tích nghiệp vụ cho tính năng đó.
 - **Dev (ngày)** = Frontend + Backend development.
 - **Test (ngày)** = Kiểm thử chức năng + integration test.
-- **Giá (VNĐ)** = Giá trọn gói hoặc tính theo đơn giá ngày công × số ngày.
-- Tổng tính năng GĐ1: **~50 tính năng** (10 public + 40 private) + 9 hạng mục thiết kế + 7 hạng mục hạ tầng.
-
-### 5.3. Đơn giá tham khảo (để trống — điền theo thỏa thuận)
-
-| Vai trò | Đơn giá / ngày (VNĐ) |
-|---|---|
-| Business Analyst | ___________ |
-| UI/UX Designer | ___________ |
-| Frontend Developer | ___________ |
-| Backend Developer | ___________ |
-| Fullstack Developer | ___________ |
-| QA / Tester | ___________ |
-| DevOps | ___________ |
-| Project Manager | ___________ |
+- **Giá phần mềm (VNĐ)** = Tính theo đơn giá ngày công × số ngày.
+- **Giá hạ tầng (VNĐ)** = Chi phí thực tế theo nhà cung cấp, tính cho năm đầu tiên.
+- Tổng tính năng GĐ1: **~50 tính năng** (10 public + 40 private) + 9 hạng mục thiết kế.
+- Đơn giá tham chiếu phát triển: **1.000.000đ / ngày công**.
 
 ---
 
 > **Hướng dẫn sử dụng bảng này:**  
 > 1. Điền cột **Số ngày** (Thiết kế, Dev, Test) cho từng tính năng.  
 > 2. Tính **Tổng ngày** = Thiết kế + Dev + Test.  
-> 3. Điền **Đơn giá / ngày** ở mục 5.3.  
+> 3. Điền **Đơn giá / ngày** ở mục 5.4.  
 > 4. Tính **Giá (VNĐ)** = Tổng ngày × Đơn giá tương ứng (hoặc điền giá trọn gói).  
 > 5. Cộng tổng ở mục 5.1 để ra tổng Giai đoạn 1.  
 > 6. Giai đoạn 2 (Shipment → Reports) sẽ được báo giá riêng sau khi hoàn thành GĐ1.
