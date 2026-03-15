@@ -34,7 +34,7 @@
 
 ## 2. CHI TIẾT — PHẦN A: PUBLIC WEBSITE
 
-### A1. Thiết kế UI/UX Website
+### A1. Thiết kế UI/UX Website (lấy từ website cũ)
 
 | ID | Hạng mục thiết kế | Mô tả | Số ngày | Giá (VNĐ) |
 |---|---|---|---|---|
@@ -47,9 +47,9 @@
 | D-07 | Thiết kế Liên hệ & Báo giá | Form báo giá, trang cảm ơn, bản đồ, thông tin LH | ___ | ___________ |
 | D-08 | Thiết kế Responsive | Responsive cho Mobile + Tablet cho tất cả trang | ___ | ___________ |
 | D-09 | Thiết kế email template | Email xác nhận (3 ngôn ngữ), email thông báo Sales | ___ | ___________ |
-| | **Tổng thiết kế Website** | | **___** | **___________** |
+| | **Tổng thiết kế Website** | | **0.5** | **500.000đ** |
 
-### A2. Phát triển tính năng Public
+### A2. Phát triển tính năng Public (lấy từ website cũ)
 
 | ID | Tính năng | Mô tả | Thiết kế (ngày) | Dev (ngày) | Test (ngày) | Tổng (ngày) | Giá (VNĐ) |
 |---|---|---|---|---|---|---|---|
@@ -61,9 +61,8 @@
 | PW-06 | Liên hệ & Báo giá | Form báo giá (14 trường), CAPTCHA, trang cảm ơn, map | ___ | ___ | ___ | ___ | ___________ |
 | PW-07 | Đa ngôn ngữ (i18n) | 3 ngôn ngữ (VI/EN/ZH): URL prefix, switcher, auto-detect, SEO hreflang | ___ | ___ | ___ | ___ | ___________ |
 | PW-08 | SEO & Performance | SSR, meta tags đa ngôn ngữ, sitemap, structured data, image optimize | ___ | ___ | ___ | ___ | ___________ |
-| PW-09 | Email tự động | Email xác nhận KH (3 ngôn ngữ), email thông báo Sales, nhắc nhở | ___ | ___ | ___ | ___ | ___________ |
-| PW-10 | Admin CMS nội dung | Quản lý nội dung trang (dịch vụ, dự án, tuyển dụng, gallery) từ backend | ___ | ___ | ___ | ___ | ___________ |
-| | **Tổng Public Website** | | **___** | **___** | **___** | **___** | **___________** |
+| PW-10 (không làm)| Admin CMS nội dung | Quản lý nội dung trang (dịch vụ, dự án, tuyển dụng, gallery) từ backend | ___ | ___ | ___ | ___ | ___________ |
+| | **Tổng Public Website** | | **___** | **___** | **___** | **1.5** | **1.500.000đ** |
 
 ---
 
@@ -77,76 +76,72 @@
 | DS-02 | Thiết kế database (ERD) | Tables liên quan (Auth, Master Data, Pricing, Quotation, Lead), quan hệ, index | ___ | ___________ |
 | DS-03 | Thiết kế UI/UX hệ thống nội bộ | Wireframe + Mockup tất cả màn hình GĐ1 (Figma) | ___ | ___________ |
 | DS-04 | Thiết kế kiến trúc hệ thống | Architecture, API design, deployment diagram | ___ | ___________ |
-| | **Tổng thiết kế nội bộ** | | **___** | **___________** |
+| | **Tổng thiết kế nội bộ** | | **2** | **2.000.000đ** |
 
 ### B1. Auth & User Management
 
 | ID | Tính năng | Mô tả | Thiết kế (ngày) | Dev (ngày) | Test (ngày) | Tổng (ngày) | Giá (VNĐ) |
 |---|---|---|---|---|---|---|---|
-| UM-01 | Đăng nhập / Đăng xuất | Login bằng username/email + password, JWT | ___ | ___ | ___ | ___ | ___________ |
-| UM-02 | Quản lý tài khoản | CRUD user (nhân viên) | ___ | ___ | ___ | ___ | ___________ |
-| UM-03 | Quản lý vai trò (Role) | CRUD role, gán nhiều role cho 1 user | ___ | ___ | ___ | ___ | ___________ |
-| UM-04 | Phân quyền chi tiết | Gán permission cho role, ma trận quyền | ___ | ___ | ___ | ___ | ___________ |
-| UM-05 | Đổi mật khẩu | User tự đổi mật khẩu | ___ | ___ | ___ | ___ | ___________ |
-| UM-06 | Thông báo nội bộ (Notification) | Thông báo Pricing Request, lead mới, nhắc nhở | ___ | ___ | ___ | ___ | ___________ |
-| UM-07 | Nhật ký hoạt động (Activity Log) | Ghi log mọi thao tác trên hệ thống | ___ | ___ | ___ | ___ | ___________ |
-| | **Tổng Auth & Users** | | **___** | **___** | **___** | **___** | **___________** |
+| UM-01 | Đăng nhập / Đăng xuất | Login bằng username/email + password, JWT | ___ | ___ | ___ | 0.3 | ___________ |
+| UM-02 | Quản lý tài khoản | CRUD user (nhân viên) | ___ | ___ | ___ | 0.4 | ___________ |
+| UM-03 | Quản lý vai trò (Role) | CRUD role, gán nhiều role cho 1 user | ___ | ___ | ___ | 0.2 | ___________ |
+| UM-04 | Phân quyền chi tiết | Gán permission cho role, ma trận quyền | ___ | ___ | ___ | 0.1 | ___________ |
+| UM-05 | Đổi mật khẩu | User tự đổi mật khẩu | ___ | ___ | ___ | 0.2 | ___________ |
+| UM-06 | Thông báo nội bộ (Notification) | Thông báo Pricing Request, lead mới, nhắc nhở | ___ | ___ | ___ | 0.3 | ___________ |
+| UM-07 | Nhật ký hoạt động (Activity Log) | Ghi log mọi thao tác trên hệ thống | ___ | ___ | ___ | 0.5 | ___________ |
+| | **Tổng Auth & Users** | | **___** | **___** | **___** | **2** | **2.000.000** |
 
 ### B2. Master Data
 
 | ID | Tính năng | Mô tả | Thiết kế (ngày) | Dev (ngày) | Test (ngày) | Tổng (ngày) | Giá (VNĐ) |
 |---|---|---|---|---|---|---|---|
-| MD-01 | Quản lý Khách hàng | CRUD Shipper / Consignee (19 trường) | ___ | ___ | ___ | ___ | ___________ |
-| MD-02 | Quản lý Hãng tàu | CRUD Carrier (ocean, air, road) | ___ | ___ | ___ | ___ | ___________ |
-| MD-03 | Quản lý Nhà xe | CRUD công ty vận tải nội địa | ___ | ___ | ___ | ___ | ___________ |
-| MD-04 | Quản lý Đại lý nước ngoài | CRUD Overseas Agent | ___ | ___ | ___ | ___ | ___________ |
-| MD-05 | Quản lý Cảng (Port) | CRUD Port (UN/LOCODE) | ___ | ___ | ___ | ___ | ___________ |
-| MD-06 | Quản lý Kho / Depot | CRUD Warehouse, Depot | ___ | ___ | ___ | ___ | ___________ |
-| MD-07 | Quản lý Loại container | CRUD container type (20DC, 40HC, ...) | ___ | ___ | ___ | ___ | ___________ |
-| MD-08 | Quản lý Loại hàng hóa | CRUD commodity | ___ | ___ | ___ | ___ | ___________ |
-| MD-09 | Danh mục phí Local Services | CRUD charge types (THC, B/L fee, ...) | ___ | ___ | ___ | ___ | ___________ |
-| MD-10 | Quản lý Đơn vị tính | CRUD unit (per cont, per CBM, ...) | ___ | ___ | ___ | ___ | ___________ |
-| MD-11 | Quản lý Tiền tệ & Tỷ giá | CRUD currency + tỷ giá hàng ngày | ___ | ___ | ___ | ___ | ___________ |
-| | **Tổng Master Data** | | **___** | **___** | **___** | **___** | **___________** |
+| MD-01 | Quản lý Khách hàng | CRUD Shipper / Consignee (19 trường) | ___ | ___ | ___ | 0.3 | ___________ |
+| MD-02 | Quản lý Hãng tàu | CRUD Carrier (ocean, air, road) | ___ | ___ | ___ | 0.2 | ___________ |
+| MD-03 | Quản lý Nhà xe | CRUD công ty vận tải nội địa | ___ | ___ | ___ | 0.2 | ___________ |
+| MD-04 | Quản lý Đại lý nước ngoài | CRUD Overseas Agent | ___ | ___ | ___ | 0.3 | ___________ |
+| MD-05 | Quản lý Cảng (Port) | CRUD Port (UN/LOCODE) | ___ | ___ | ___ | 0.2 | ___________ |
+| MD-07 | Quản lý Loại container | CRUD container type (20DC, 40HC, ...) | ___ | ___ | ___ | 0.2 | ___________ |
+| MD-08 | Quản lý Loại hàng hóa | CRUD commodity | ___ | ___ | ___ | 0.2 | ___________ |
+| MD-09 | Danh mục phí Local Services | CRUD charge types (THC, B/L fee, ...) | ___ | ___ | ___ | 0.3 | ___________ |
+| MD-10 | Quản lý Đơn vị tính | CRUD unit (per cont, per CBM, ...) | ___ | ___ | ___ | 0.2 | ___________ |
+| MD-11 | Quản lý Tiền tệ & Tỷ giá | CRUD currency + tỷ giá hàng ngày | ___ | ___ | ___ | 0.2 | ___________ |
+| | **Tổng Master Data** | | **___** | **___** | **___** | **2.3** | **2.300.000đ** |
 
 ### B3. Pricing
 
 | ID | Tính năng | Mô tả | Thiết kế (ngày) | Dev (ngày) | Test (ngày) | Tổng (ngày) | Giá (VNĐ) |
 |---|---|---|---|---|---|---|---|
-| PR-01 | Quản lý bảng giá cước | CRUD Rate Card theo tuyến/hãng tàu/container | ___ | ___ | ___ | ___ | ___________ |
-| PR-02 | Tra giá cước | Tìm giá theo POL→POD + loại container | ___ | ___ | ___ | ___ | ___________ |
-| PR-03 | Pricing Request | Sales gửi yêu cầu → Pricing xử lý → hoàn tất | ___ | ___ | ___ | ___ | ___________ |
-| PR-04 | Lịch sử giá | Xem lịch sử thay đổi giá theo tuyến | ___ | ___ | ___ | ___ | ___________ |
-| PR-05 | Import giá hàng loạt | Upload Excel bảng giá | ___ | ___ | ___ | ___ | ___________ |
-| PR-06 | Cảnh báo giá hết hạn | Tự động cảnh báo khi giá sắp/đã hết hạn | ___ | ___ | ___ | ___ | ___________ |
-| | **Tổng Pricing** | | **___** | **___** | **___** | **___** | **___________** |
+| PR-01 | Quản lý bảng giá cước | CRUD Rate Card theo tuyến/hãng tàu/container | ___ | ___ | ___ | 1 | ___________ |
+| PR-02 | Tra giá cước | Tìm giá theo POL→POD + loại container | ___ | ___ | ___ | 0.5 | ___________ |
+| PR-03 | Pricing Request | Sales gửi yêu cầu → Pricing xử lý → hoàn tất | ___ | ___ | ___ | 1 | ___________ |
+| PR-04 | Lịch sử giá | Xem lịch sử thay đổi giá theo tuyến | ___ | ___ | ___ | 0.5 | ___________ |
+| PR-05 | Import giá hàng loạt | Upload Excel bảng giá | ___ | ___ | ___ | 1 | ___________ |
+| PR-06 | Cảnh báo giá hết hạn | Tự động cảnh báo khi giá sắp/đã hết hạn | ___ | ___ | ___ | 0.5 | ___________ |
+| | **Tổng Pricing** | | **___** | **___** | **___** | **4.5** | **4.500.000đ** |
 
 ### B4. Quotation
 
 | ID | Tính năng | Mô tả | Thiết kế (ngày) | Dev (ngày) | Test (ngày) | Tổng (ngày) | Giá (VNĐ) |
 |---|---|---|---|---|---|---|---|
-| QT-01 | Tạo báo giá | Chọn tuyến → tra giá → thêm local charges → tạo QT | ___ | ___ | ___ | ___ | ___________ |
-| QT-02 | Tra giá tự động | Hệ thống tự tìm giá trong rate_cards khi chọn tuyến | ___ | ___ | ___ | ___ | ___________ |
-| QT-03 | Gửi Pricing Request | Tạo yêu cầu giá nếu chưa có → liên kết Pricing | ___ | ___ | ___ | ___ | ___________ |
-| QT-04 | Thêm phí Local Services | Thêm các dòng phí local vào báo giá | ___ | ___ | ___ | ___ | ___________ |
-| QT-05 | Xuất file báo giá | Xuất PDF / Excel để gửi email cho khách | ___ | ___ | ___ | ___ | ___________ |
-| QT-06 | Sao chép báo giá | Duplicate báo giá cũ để tạo mới nhanh | ___ | ___ | ___ | ___ | ___________ |
-| QT-07 | Lịch sử báo giá | Danh sách, lọc theo KH/tuyến/status | ___ | ___ | ___ | ___ | ___________ |
-| QT-08 | Chuyển trạng thái | Draft → Sent → Accepted / Rejected / Negotiating | ___ | ___ | ___ | ___ | ___________ |
-| | **Tổng Quotation** | | **___** | **___** | **___** | **___** | **___________** |
+| QT-01 | Tạo báo giá | Chọn tuyến → tra giá → thêm local charges → tạo QT | ___ | ___ | ___ | 1 | ___________ |
+| QT-02 | Gửi Pricing Request | Tạo yêu cầu giá nếu chưa có → liên kết Pricing | ___ | ___ | __ | 0.5 | ___________ |
+| QT-03 | Thêm phí Local Services | Thêm các dòng phí local vào báo giá | ___ | ___ | ___ | 0.3 | ___________ |
+| QT-04 | Xuất file báo giá | Xuất PDF / Excel để gửi email cho khách | ___ | ___ | ___ | 0.5 | ___________ |
+| QT-05 | Sao chép báo giá | Duplicate báo giá cũ để tạo mới nhanh | ___ | ___ | ___ | 0.5 | ___________ |
+| QT-06 | Lịch sử báo giá | Danh sách, lọc theo KH/tuyến/status | ___ | ___ | ___ | 0.2 | ___________ |
+| QT-07 | Chuyển trạng thái | Draft → Sent → Accepted / Rejected / Negotiating | ___ | ___ | ___ | 0.2 | ___________ |
+| | **Tổng Quotation** | | **___** | **___** | **___** | **3.2** | **3.200.000đ** |
 
-### B5. Lead Management & Round Robin
+### B5. Lead Management & Round Robin (Quản lý khách hàng tiềm năng và cơ chế tự gán sale)
 
 | ID | Tính năng | Mô tả | Thiết kế (ngày) | Dev (ngày) | Test (ngày) | Tổng (ngày) | Giá (VNĐ) |
 |---|---|---|---|---|---|---|---|
-| LD-01 | Nhận lead từ Public Website | API nhận yêu cầu báo giá, validate, lưu DB | ___ | ___ | ___ | ___ | ___________ |
-| LD-02 | Phân bổ Round Robin | Tự động gán lead cho Sales theo vòng tròn | ___ | ___ | ___ | ___ | ___________ |
-| LD-03 | Quản lý Sales Pool | Thêm/bớt Sales, cấu hình chi nhánh, weight, bật/tắt | ___ | ___ | ___ | ___ | ___________ |
-| LD-04 | Lead Inbox cho Sales | Danh sách lead được gán, lọc, quick actions | ___ | ___ | ___ | ___ | ___________ |
-| LD-05 | Chuyển trạng thái lead | new → assigned → contacted → quoted → won/lost | ___ | ___ | ___ | ___ | ___________ |
-| LD-06 | Timeout & Reassignment | Nhắc nhở 24h, tự động chuyển tiếp 48h | ___ | ___ | ___ | ___ | ___________ |
-| LD-07 | Liên kết Lead → Quotation | Chuyển lead thành Quotation khi Sales báo giá | ___ | ___ | ___ | ___ | ___________ |
-| LD-08 | Lịch sử phân bổ (Audit) | Log ai được gán, lúc nào, lần thứ mấy | ___ | ___ | ___ | ___ | ___________ |
+| LD-01 | Nhận lead từ Public Website | API nhận yêu cầu báo giá, validate, lưu DB | ___ | ___ | ___ | 0.1 | ___________ |
+| LD-02 | Phân bổ Round Robin | Tự động gán lead cho Sales theo vòng tròn | ___ | ___ | ___ | 0.1 | ___________ |
+| LD-03 | Quản lý Sales Pool | Thêm/bớt Sales, bật/tắt | ___ | ___ | ___ | 0.5 | ___________ |
+| LD-04 | Lead Inbox cho Sales | Danh sách lead được gán, lọc, quick actions | ___ | ___ | ___ | 0.2 | ___________ |
+| LD-05 | Chuyển trạng thái lead | new → assigned → contacted → quoted → won/lost | ___ | ___ | ___ | 0.1 | ___________ |
+| LD-08 | Lịch sử phân bổ (Audit) | Log ai được gán, lúc nào, lần thứ mấy | ___ | ___ | ___ | 0.3 | ___________ |
 | | **Tổng Lead & Round Robin** | | **___** | **___** | **___** | **___** | **___________** |
 
 ---

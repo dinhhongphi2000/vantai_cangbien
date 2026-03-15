@@ -1,0 +1,21 @@
+Khách điền form website
+       │
+       ▼
+   Tạo LEAD (chỉ có thông tin cơ bản: tên, SĐT, email, loại hàng, tuyến...)
+       │
+       ▼
+   Round Robin gán cho Sales A
+       │
+       ▼
+   Sales A gọi điện / email liên hệ khách
+       │
+       ├─ Khách không có nhu cầu thật → Lead = LOST → Kết thúc
+       │
+       └─ Khách có nhu cầu thật, cung cấp thêm chi tiết
+              │
+              ▼
+         Sales tạo QUOTATION (tra giá, thêm local charges, xuất file PDF)
+              │
+              ▼
+         Lead tự động chuyển trạng thái → "Quoted"
+         Quotation được liên kết với Lead gốc (lead_id)
