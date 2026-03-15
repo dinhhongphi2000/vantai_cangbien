@@ -141,8 +141,9 @@
 | LD-03 | Quản lý Sales Pool | Thêm/bớt Sales, bật/tắt | ___ | ___ | ___ | 0.5 | ___________ |
 | LD-04 | Lead Inbox cho Sales | Danh sách lead được gán, lọc, quick actions | ___ | ___ | ___ | 0.2 | ___________ |
 | LD-05 | Chuyển trạng thái lead | new → assigned → contacted → quoted → won/lost | ___ | ___ | ___ | 0.1 | ___________ |
-| LD-08 | Lịch sử phân bổ (Audit) | Log ai được gán, lúc nào, lần thứ mấy | ___ | ___ | ___ | 0.3 | ___________ |
-| | **Tổng Lead & Round Robin** | | **___** | **___** | **___** | **___** | **___________** |
+| LD-06 | Quản lý Lead | CRUD Lead, Gắn lead cho sales  | ___ | ___ | ___ | 0.5 | ___________ |
+| LD-07 | Lịch sử phân bổ (Audit) | Log ai được gán, lúc nào, lần thứ mấy | ___ | ___ | ___ | 0.3 | ___________ |
+| | **Tổng Lead & Round Robin** | | **___** | **___** | **___** | **1.8** | **1.800.000đ** |
 
 ---
 
@@ -150,11 +151,9 @@
 
 | ID | Hạng mục | Mô tả | Thời gian | Giá (VNĐ) |
 |---|---|---|---|---|
-| IF-01 | Setup dự án & DevOps | Cấu hình repo, CI/CD, Docker, staging/production | ___ ngày | ___________ |
 | IF-02 | Server & Hosting (năm 1) | VPS / Cloud server chạy hệ thống | 12 tháng | ___________ |
 | IF-03 | Domain & SSL | Tên miền + chứng chỉ SSL | 12 tháng | ___________ |
 | IF-04 | File Storage (S3/MinIO) | Lưu trữ ảnh upload, CV ứng tuyển | 12 tháng | ___________ |
-| IF-05 | Email Service | Gửi email tự động (Mailgun/SES/SMTP) | 12 tháng | ___________ |
 | IF-06 | Bảo trì & Hỗ trợ (năm 1) | Fix bug, hỗ trợ kỹ thuật sau go-live | 12 tháng | ___________ |
 | IF-07 | Training & Tài liệu HDSD | Đào tạo nhân viên + tài liệu hướng dẫn sử dụng | ___ ngày | ___________ |
 | | **Tổng Hạ tầng** | | | **___________** |
@@ -164,19 +163,6 @@
 ## 5. TỔNG KẾT BÁO GIÁ
 
 ### 5.1. Tổng hợp theo nhóm
-
-| STT | Nhóm | Thiết kế (ngày) | Dev (ngày) | Test (ngày) | Tổng (ngày) | Giá (VNĐ) |
-|---|---|---|---|---|---|---|
-| A1 | **Thiết kế UI/UX Website** (9 hạng mục) | ___ | — | — | ___ | ___________ |
-| A2 | **Phát triển Public Website** (10 tính năng) | ___ | ___ | ___ | ___ | ___________ |
-| B0 | **Phân tích & Thiết kế tổng thể** (4 hạng mục) | ___ | — | — | ___ | ___________ |
-| B1 | **Auth & User Management** (7 tính năng) | ___ | ___ | ___ | ___ | ___________ |
-| B2 | **Master Data** (11 tính năng) | ___ | ___ | ___ | ___ | ___________ |
-| B3 | **Pricing** (6 tính năng) | ___ | ___ | ___ | ___ | ___________ |
-| B4 | **Quotation** (8 tính năng) | ___ | ___ | ___ | ___ | ___________ |
-| B5 | **Lead & Round Robin** (8 tính năng) | ___ | ___ | ___ | ___ | ___________ |
-| C | **Hạ tầng & Vận hành** (7 hạng mục) | — | — | — | — | ___________ |
-| | | | | | | |
 | | **TỔNG GIAI ĐOẠN 1** | **___** | **___** | **___** | **___** | **___________** |
 
 ### 5.2. Ghi chú
