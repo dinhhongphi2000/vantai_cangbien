@@ -154,8 +154,8 @@
 |---|---|---|---|---|
 | IF-02 | Server & Hosting (năm 1) | VPS / Cloud server chạy hệ thống Cloud VPS 2 CPU: 3 vCPU Cores, RAM: 3GB + 0.5GB Free, Ổ Cứng: 40GB SSD + 20GB Free | 12 tháng | 2.231.000đ |
 | IF-03 | Domain & SSL | Tên miền + chứng chỉ SSL | 12 tháng | 400.000đ |
-| IF-06 | Bảo trì & Hỗ trợ (năm 1) | Fix bug, hỗ trợ kỹ thuật sau go-live | 12 tháng | 6.000.000 |
-| | **Tổng Hạ tầng** | | | **8.631.000** |
+| IF-06 | Bảo trì & Hỗ trợ (4 tháng) | Fix bug, hỗ trợ kỹ thuật sau go-live | 4 tháng | 2.000.000 |
+| | **Tổng Hạ tầng** | | | **4.631.000** |
 
 ---
 
@@ -174,8 +174,8 @@
 | B4 | Quotation | 3.2 | 3.200.000đ |
 | B5 | Lead Management & Round Robin | 2.8 | 2.800.000đ |
 | | **Tổng phát triển phần mềm** | **19.8** | **19.800.000đ** |
-| IF | Hạ tầng & Vận hành (năm 1) | — | 8.631.000đ |
-| | **TỔNG GIAI ĐOẠN 1 (bao gồm Hạ tầng năm 1)** | **19.8** | **28.431.000đ** |
+| IF | Hạ tầng & Vận hành (năm 1) | — | 4.631.000đ |
+| | **TỔNG GIAI ĐOẠN 1 (bao gồm Hạ tầng năm 1)** | **19.8** | **24.431.000đ** |
 
 ### 5.2. Chi tiết Hạ tầng & Vận hành
 
@@ -183,8 +183,8 @@
 |---|---|---|---|
 | IF-02 | Server & Hosting (Cloud VPS 2 CPU: 3 vCPU, 3GB RAM, 40GB SSD) | 12 tháng | 2.231.000đ |
 | IF-03 | Domain & SSL | 12 tháng | 400.000đ |
-| IF-06 | Bảo trì & Hỗ trợ kỹ thuật | 12 tháng | 6.000.000đ |
-| | **Tổng Hạ tầng** | | **8.631.000đ** |
+| IF-06 | Bảo trì & Hỗ trợ kỹ thuật | 4 tháng | 2.000.000đ |
+| | **Tổng Hạ tầng** | | **4.631.000đ** |
 
 ### 5.3. Ghi chú
 
